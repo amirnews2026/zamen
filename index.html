@@ -3,10 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ضامن | پرداخت امن و ضمانت خرید ایتا</title>
-    <!-- کیت توسعه رسمی ایتا -->
+    <title>ایپتا | پرداخت امن و ضامن خرید ایتا</title>
     <script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
-    <!-- فونت وزیرمتن -->
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
     <style>
         :root {
@@ -24,49 +22,65 @@
             --text: #0f172a;
             --muted: #64748b;
             --border: #e2e8f0;
+            --input-bg: #f1f5f9;
+        }
+        /* پشتیبانی خودکار از تم تاریک (Dark Mode) ایتا */
+        body.dark {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --border: #334155;
+            --input-bg: #0f172a;
+            --primary-light: rgba(234, 88, 12, 0.15);
+            --success-bg: rgba(22, 163, 74, 0.2);
+            --warning-bg: rgba(217, 119, 6, 0.2);
+            --danger-bg: rgba(220, 38, 38, 0.2);
         }
         * { box-sizing: border-box; font-family: 'Vazirmatn', sans-serif; -webkit-tap-highlight-color: transparent; }
-        body { margin: 0; padding: 0; background-color: var(--bg); color: var(--text); padding-bottom: 85px; }
+        body { margin: 0; padding: 0; background-color: var(--bg); color: var(--text); padding-bottom: 90px; transition: background 0.3s, color 0.3s; }
         
-        /* Header */
         .header {
             background: linear-gradient(135deg, #ea580c 0%, #f97316 100%);
             color: white;
-            padding: 18px 16px 24px;
+            padding: 18px 16px 26px;
             border-radius: 0 0 24px 24px;
             box-shadow: 0 4px 15px rgba(234, 88, 12, 0.25);
         }
         .header-top { display: flex; justify-content: space-between; align-items: center; }
-        .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 19px; }
-        .badge-eitaa { background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 20px; font-size: 11px; }
+        .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 20px; }
+        .header-actions { display: flex; align-items: center; gap: 8px; }
+        .theme-btn { background: rgba(255,255,255,0.2); border: none; color: white; border-radius: 50%; width: 32px; height: 32px; cursor: pointer; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+        .badge-eitaa { background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
         .user-welcome { margin-top: 10px; font-size: 13px; opacity: 0.95; }
 
-        /* Tabs */
         .tabs {
             display: flex;
             background: var(--card);
-            margin: -16px 16px 16px;
+            margin: -16px 14px 16px;
             padding: 5px;
             border-radius: 14px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
             border: 1px solid var(--border);
+            overflow-x: auto;
         }
         .tab-btn {
             flex: 1;
+            min-width: 75px;
             border: none;
             background: transparent;
-            padding: 10px 6px;
-            font-size: 13px;
-            font-weight: 600;
+            padding: 9px 4px;
+            font-size: 12px;
+            font-weight: 700;
             color: var(--muted);
             border-radius: 10px;
             cursor: pointer;
             transition: all 0.2s;
+            white-space: nowrap;
         }
         .tab-btn.active { background: var(--primary); color: white; }
 
-        /* Containers & Cards */
-        .container { padding: 0 16px; max-width: 500px; margin: 0 auto; }
+        .container { padding: 0 14px; max-width: 500px; margin: 0 auto; }
         .section { display: none; animation: fadeIn 0.25s ease; }
         .section.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
@@ -79,9 +93,8 @@
             border: 1px solid var(--border);
             box-shadow: 0 2px 6px rgba(0,0,0,0.03);
         }
-        .card-title { font-size: 15px; font-weight: 700; margin: 0 0 12px; display: flex; align-items: center; justify-content: space-between; }
+        .card-title { font-size: 15px; font-weight: 800; margin: 0 0 12px; display: flex; align-items: center; justify-content: space-between; }
 
-        /* Forms */
         .form-group { margin-bottom: 12px; }
         label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
         input, select, textarea {
@@ -90,94 +103,108 @@
             border: 1.5px solid var(--border);
             border-radius: 12px;
             font-size: 14px;
-            background: #f8fafc;
+            background: var(--input-bg);
+            color: var(--text);
             transition: border-color 0.2s;
         }
-        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); background: white; }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
 
-        /* Buttons */
         .btn {
             width: 100%;
-            padding: 13px;
+            padding: 12px;
             border: none;
             border-radius: 12px;
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 700;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            gap: 6px;
             transition: transform 0.1s;
         }
         .btn:active { transform: scale(0.98); }
         .btn-primary { background: var(--primary); color: white; }
         .btn-success { background: var(--success); color: white; }
-        .btn-outline { background: white; color: var(--primary); border: 1.5px solid var(--primary); }
-        .btn-danger-outline { background: white; color: var(--danger); border: 1.5px solid var(--danger); margin-top: 8px; }
+        .btn-outline { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); margin-top: 8px; }
+        .btn-danger-outline { background: transparent; color: var(--danger); border: 1.5px solid var(--danger); margin-top: 8px; }
 
-        /* Escrow Stepper & Deal Box */
-        .deal-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px dashed var(--border); padding-bottom: 12px; margin-bottom: 12px; }
-        .deal-code { font-size: 12px; color: var(--muted); background: #f1f5f9; padding: 3px 8px; border-radius: 6px; }
-        .price-tag { font-size: 18px; font-weight: 800; color: var(--primary); }
+        .deal-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px dashed var(--border); padding-bottom: 12px; margin-bottom: 12px; gap: 8px; }
+        .deal-code { font-size: 11px; color: var(--muted); background: var(--input-bg); padding: 3px 8px; border-radius: 6px; font-weight: 600; }
+        .price-tag { font-size: 17px; font-weight: 800; color: var(--primary); }
         
-        .status-pill { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+        .status-pill { padding: 4px 9px; border-radius: 20px; font-size: 11px; font-weight: 700; white-space: nowrap; }
         .st-wait-pay { background: var(--warning-bg); color: var(--warning); }
-        .st-locked { background: #dbeafe; color: #1d4ed8; }
-        .st-shipped { background: #f3e8ff; color: #7e22ce; }
+        .st-locked { background: rgba(29, 78, 216, 0.15); color: #3b82f6; }
+        .st-shipped { background: rgba(126, 34, 206, 0.15); color: #a855f7; }
         .st-done { background: var(--success-bg); color: var(--success); }
         .st-dispute { background: var(--danger-bg); color: var(--danger); }
 
-        .steps { display: flex; justify-content: space-between; margin: 16px 0; position: relative; }
+        .steps { display: flex; justify-content: space-between; margin: 14px 0; position: relative; }
         .steps::before { content: ''; position: absolute; top: 12px; right: 10%; left: 10%; height: 2px; background: var(--border); z-index: 0; }
         .step { position: relative; z-index: 1; text-align: center; width: 25%; }
-        .step-dot { width: 24px; height: 24px; border-radius: 50%; background: var(--border); color: white; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 5px; }
-        .step.active .step-dot { background: var(--primary); box-shadow: 0 0 0 4px var(--primary-light); }
-        .step.completed .step-dot { background: var(--success); }
+        .step-dot { width: 24px; height: 24px; border-radius: 50%; background: var(--border); color: var(--muted); font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 5px; }
+        .step.active .step-dot { background: var(--primary); color: white; box-shadow: 0 0 0 4px var(--primary-light); }
+        .step.completed .step-dot { background: var(--success); color: white; }
         .step-label { font-size: 10px; color: var(--muted); font-weight: 600; }
 
-        .info-row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; }
+        .info-row { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 8px; }
         .info-row span:first-child { color: var(--muted); }
         .info-row span:last-child { font-weight: 600; }
 
-        .trust-box { background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border: 1px solid #bbf7d0; border-radius: 14px; padding: 14px; text-align: center; }
-        .trust-score { font-size: 28px; font-weight: 900; color: var(--success); }
+        .trust-box { background: var(--success-bg); border: 1px solid var(--success); border-radius: 14px; padding: 16px; text-align: center; }
+        .trust-score { font-size: 32px; font-weight: 900; color: var(--success); }
+
+        .role-switcher {
+            background: var(--primary-light); border: 1px solid var(--primary); border-radius: 12px; padding: 9px 12px;
+            margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; font-size: 12px;
+        }
+        .role-switcher button { padding: 5px 12px; border-radius: 8px; border: 1px solid var(--primary); background: var(--card); color: var(--primary); font-weight: 700; cursor: pointer; font-size: 11.5px; }
+        .role-switcher button.active-role { background: var(--primary); color: white; }
+
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 1000;
+            display: none; align-items: center; justify-content: center; padding: 16px;
+        }
+        .modal { background: var(--card); border-radius: 18px; padding: 18px; width: 100%; max-width: 400px; border: 1px solid var(--border); }
 
         .toast {
             position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
             background: #1e293b; color: white; padding: 10px 18px; border-radius: 30px;
-            font-size: 13px; z-index: 999; display: none; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            font-size: 12.5px; z-index: 1200; display: none; box-shadow: 0 4px 12px rgba(0,0,0,0.25);
             white-space: nowrap;
         }
-        .role-switcher {
-            background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 10px;
-            margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; font-size: 12px;
-        }
-        .role-switcher button { padding: 5px 10px; border-radius: 8px; border: 1px solid #3b82f6; background: white; color: #1d4ed8; font-weight: 700; cursor: pointer; }
-        .role-switcher button.active-role { background: #1d4ed8; color: white; }
+        .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+        .stat-box { background: var(--input-bg); padding: 12px; border-radius: 12px; text-align: center; }
+        .stat-val { font-size: 18px; font-weight: 800; color: var(--primary); }
+        .stat-lbl { font-size: 11px; color: var(--muted); }
     </style>
 </head>
 <body>
 
     <div class="header">
         <div class="header-top">
-            <div class="brand">🛡️ ضامن خرید</div>
-            <div class="badge-eitaa">پرداخت امن ایتا</div>
+            <div class="brand">🛡️ ایپتا</div>
+            <div class="header-actions">
+                <button class="theme-btn" onclick="toggleTheme()" id="themeBtn" title="تغییر تم">🌙</button>
+                <div class="badge-eitaa">ضامن پرداخت ایتا</div>
+            </div>
         </div>
-        <div class="user-welcome" id="welcomeText">سلام کاربر گرامی؛ با خیال راحت در ایتا معامله کنید.</div>
+        <div class="user-welcome" id="welcomeText">سلام کاربر گرامی؛ امن‌ترین بستر خرید و فروش در ایتا.</div>
     </div>
 
     <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab('create', this)">➕ ساخت فاکتور امن</button>
-        <button class="tab-btn" onclick="switchTab('deals', this)">🤝 معاملات من (<span id="dealCount">1</span>)</button>
-        <button class="tab-btn" onclick="switchTab('trust', this)">🏅 نشان اعتبار</button>
+        <button class="tab-btn active" onclick="switchTab('create', this)">➕ فاکتور جدید</button>
+        <button class="tab-btn" onclick="switchTab('deals', this)">🤝 معاملات (<span id="dealCount">1</span>)</button>
+        <button class="tab-btn" onclick="switchTab('trust', this)">🏅 اعتبار</button>
+        <button class="tab-btn" onclick="switchTab('about', this)">💡 مدل درآمدی</button>
     </div>
 
     <div class="container">
-        <!-- تب ۱: ساخت فاکتور جدید توسط فروشنده -->
+        <!-- تب ۱: ساخت فاکتور -->
         <div id="tab-create" class="section active">
             <div class="card">
-                <div class="card-title">ایجاد لینک پرداخت امن جدید</div>
+                <div class="card-title">ایجاد لینک پرداخت امن اختصاصی</div>
                 <div class="form-group">
                     <label>عنوان کالا یا خدمت</label>
                     <input type="text" id="itemTitle" placeholder="مثلاً: مبل راحتی ۷ نفره مدل چستر">
@@ -188,7 +215,7 @@
                     <div id="feePreview" style="font-size: 11px; color: var(--muted); margin-top: 4px;">کارمزد تضمین امنیت (۱٪): ۰ تومان</div>
                 </div>
                 <div class="form-group">
-                    <label>مهلت ارسال کالا توسط فروشنده</label>
+                    <label>مهلت ارسال کالا</label>
                     <select id="deliveryDays">
                         <option value="۲۴ ساعت">تا ۲۴ ساعت آینده</option>
                         <option value="۳ روز کاری" selected>تا ۳ روز کاری</option>
@@ -197,83 +224,154 @@
                     </select>
                 </div>
                 <div class="form-group">
-                    <label>شرایط و توضیحات (رنگ، سایز، ضمانت و...)</label>
-                    <textarea id="itemDesc" rows="2" placeholder="مثلاً: رنگ طوسی روشن، ارسال با باربری مطمئن و بسته‌بندی حباب‌دار"></textarea>
+                    <label>شماره شبا فروشنده (برای تسویه خودکار پس از تأیید)</label>
+                    <input type="text" id="sellerShaba" placeholder="IR120170000000..." dir="ltr" style="text-align:left;">
                 </div>
-                <button class="btn btn-primary" onclick="createDeal()">🔒 ساخت فاکتور و دریافت لینک امانت</button>
-            </div>
-
-            <div class="card" style="background: #fffbeb; border-color: #fde68a;">
-                <div style="font-size: 13px; font-weight: 700; color: #92400e; margin-bottom: 4px;">💡 ضامن خرید چطور کار می‌کند؟</div>
-                <div style="font-size: 12px; color: #78350f; line-height: 1.6;">
-                    پول خریدار نزد حساب امانی <b>ضامن</b> قفل می‌شود. فروشنده با اطمینان از واریز وجه، کالا را ارسال می‌کند و پس از تأیید سلامت کالا توسط خریدار، مبلغ آنی به حساب فروشنده واریز می‌شود.
+                <div class="form-group">
+                    <label>شرایط و توافقات (رنگ، سایز، ضمانت و...)</label>
+                    <textarea id="itemDesc" rows="2" placeholder="مثلاً: ارسال با باربری مطمئن و بسته‌بندی حباب‌دار"></textarea>
                 </div>
+                <button class="btn btn-primary" onclick="createDeal()">🔒 ساخت فاکتور و تولید لینک امن</button>
             </div>
         </div>
 
-        <!-- تب ۲: مدیریت و پیگیری معاملات -->
+        <!-- تب ۲: معاملات -->
         <div id="tab-deals" class="section">
-            <!-- سوئیچر نمایش نقش برای تست و ارائه به داور -->
             <div class="role-switcher">
                 <span>نمایش پنل از دید:</span>
-                <div>
+                <div style="display:flex; gap:5px;">
                     <button id="btnRoleBuyer" class="active-role" onclick="setRole('buyer')">خریدار</button>
                     <button id="btnRoleSeller" onclick="setRole('seller')">فروشنده</button>
                 </div>
             </div>
-
             <div id="dealsList"></div>
         </div>
 
-        <!-- تب ۳: پروفایل و نشان اعتبار -->
+        <!-- تب ۳: نشان اعتبار -->
         <div id="tab-trust" class="section">
             <div class="card trust-box">
-                <div style="font-size: 13px; color: #166534; font-weight: 700;">نشان رسمی فروشنده / خریدار متعهد</div>
+                <div style="font-size: 13px; color: var(--success); font-weight: 700;">نشان رسمی فروشنده / خریدار متعهد</div>
                 <div class="trust-score">۹۸٪</div>
-                <div style="font-size: 12px; color: #15803d; margin-bottom: 12px;">رضایت از ۱۲ معامله موفق بدون مغایرت</div>
+                <div style="font-size: 12px; color: var(--text); margin-bottom: 12px;">رضایت از ۱۲ معامله موفق بدون مغایرت</div>
                 <button class="btn btn-success" onclick="copyTrustLink()">📋 کپی لینک پروفایل اعتبار برای بیو کانال</button>
             </div>
-
             <div class="card">
-                <div class="card-title">مزایای اتصال به کیف‌پول واسط بانکی</div>
-                <div class="info-row"><span>وضعیت احراز هویت ایتا:</span><span style="color: var(--success);">تأیید شده ✅</span></div>
-                <div class="info-row"><span>تسویه خودکار شبا (Payout):</span><span>فعال (سیکل پایا)</span></div>
+                <div class="card-title">وضعیت زیرساخت و امنیت حساب</div>
+                <div class="info-row"><span>احراز هویت ایتا:</span><span style="color: var(--success);">تأیید شده ✅</span></div>
+                <div class="info-row"><span>تسویه خودکار شبا (Payout):</span><span>متصل به درگاه واسط</span></div>
                 <div class="info-row"><span>سقف تضمین هر معامله:</span><span>۵۰۰ میلیون تومان</span></div>
             </div>
+        </div>
+
+        <!-- تب ۴: معرفی و مدل درآمدی (مخصوص داوری رویداد) -->
+        <div id="tab-about" class="section">
+            <div class="card">
+                <div class="card-title">🚀 چرا «ایپتا» یک نیاز واقعی در ایتا است؟</div>
+                <p style="font-size: 12.5px; line-height: 1.7; color: var(--muted); margin: 0;">
+                    بیش از هزاران کسب‌وکار خانگی و تولیدی در ایتا به دلیل نداشتن اینماد و درگاه بانکی، بخش بزرگی از فروش خود را از دست می‌دهند. خریدار نیز نگران کارت‌به‌کارت کردن مبلغ بدون ضمانت تحویل است. «ایپتا» این خلأ اعتماد را درون خود ایتا حل می‌کند.
+                </p>
+            </div>
+            <div class="stat-grid">
+                <div class="stat-box">
+                    <div class="stat-val">۱٪</div>
+                    <div class="stat-lbl">کارمزد هر معامله امن</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-val">۷۲ ساعت</div>
+                    <div class="stat-lbl">مهلت تأیید خودکار کالا</div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-title">💎 مدل درآمدی شفاف</div>
+                <div class="info-row"><span>کارمزد تراکنش:</span><span>۱٪ (بین خریدار و فروشنده)</span></div>
+                <div class="info-row"><span>اشتراک ویژه فروشندگان:</span><span>نشان اعتبار و اولویت داوری</span></div>
+                <div class="info-row"><span>زیرساخت پرداخت:</span><span>کیف‌پول واسط دارای مجوز شاپرک</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال ثبت داوری و اعلام مغایرت -->
+    <div class="modal-overlay" id="disputeModal">
+        <div class="modal">
+            <div class="card-title">⚖️ ثبت درخواست داوری و توقف وجه</div>
+            <div class="form-group">
+                <label>دلیل اعلام مغایرت</label>
+                <select id="disputeReason">
+                    <option value="کالا به دستم نرسیده است">کالا به دستم نرسیده است</option>
+                    <option value="کالا آسیب‌دیده یا معیوب است">کالا آسیب‌دیده یا معیوب است</option>
+                    <option value="کالا با توضیحات فروشنده مغایرت دارد">کالا با توضیحات فروشنده مغایرت دارد</option>
+                    <option value="عدم ارسال در مهلت توافق‌شده">عدم ارسال در مهلت توافق‌شده</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>توضیحات تکمیلی برای کارشناس داوری</label>
+                <textarea id="disputeNote" rows="2" placeholder="شرح مشکل را کوتاه بنویسید..."></textarea>
+            </div>
+            <button class="btn btn-primary" onclick="submitDispute()">ثبت نهایی و مسدودسازی وجه</button>
+            <button class="btn btn-outline" onclick="closeDisputeModal()">انصراف</button>
         </div>
     </div>
 
     <div class="toast" id="toast"></div>
 
     <script>
-        // ۱. اتصال به SDK رسمی ایتا
+        let currentRole = 'buyer';
+        let activeDisputeId = null;
+
+        // ۱. اتصال به SDK رسمی ایتا و تنظیم تم خودکار
         let eitaaUser = "کاربر ایتا";
         if (window.Eitaa && window.Eitaa.WebApp) {
             window.Eitaa.WebApp.ready();
-            window.Eitaa.WebApp.expand(); // تمام صفحه شدن برنامک
+            window.Eitaa.WebApp.expand();
+            if (window.Eitaa.WebApp.colorScheme === 'dark') {
+                document.body.classList.add('dark');
+                document.getElementById('themeBtn').innerText = '☀️';
+            }
             const user = window.Eitaa.WebApp.initDataUnsafe?.user;
             if (user && user.first_name) {
                 eitaaUser = user.first_name + (user.last_name ? " " + user.last_name : "");
-                document.getElementById("welcomeText").innerText = `سلام ${eitaaUser} عزیز؛ با امنیت کامل معامله کن.`;
+                document.getElementById("welcomeText").innerText = `سلام ${eitaaUser} عزیز؛ امن‌ترین بستر خرید و فروش در ایتا.`;
             }
         }
 
-        // ۲. داده‌های اولیه (شامل یک معامله نمونه برای تست سریع)
-        let currentRole = 'buyer';
-        let deals = JSON.parse(localStorage.getItem('zamen_deals')) || [
+        function toggleTheme() {
+            document.body.classList.toggle('dark');
+            document.getElementById('themeBtn').innerText = document.body.classList.contains('dark') ? '☀️' : '🌙';
+        }
+
+        let deals = JSON.parse(localStorage.getItem('eipeta_deals_v2')) || [
             {
-                id: "ZMN-4058",
-                title: "ست مبلمان راحتی ۷ نفره (نمونه آزمایشی)",
+                id: "EPT-4058",
+                title: "ست مبلمان راحتی ۷ نفره (نمونه)",
                 price: 18500000,
                 days: "۳ روز کاری",
-                desc: "پارچه نانو ضدلک، ارسال از تولیدی قم با ضمانت سلامت",
-                status: "wait_pay", // wait_pay, locked, shipped, done, dispute
-                trackingCode: ""
+                shaba: "IR820170000000123456789012",
+                desc: "پارچه نانو ضدلک، ارسال با ضمانت سلامت کامل",
+                status: "wait_pay",
+                trackingCode: "",
+                disputeReason: ""
             }
         ];
 
+        // ۲. بررسی وجود فاکتور اشتراکی در لینک (برای انتقال واقعی بین فروشنده و خریدار)
+        function checkUrlDeal() {
+            const params = new URLSearchParams(window.location.search);
+            const shared = params.get('deal');
+            if (shared) {
+                try {
+                    const decoded = JSON.parse(decodeURIComponent(escape(atob(shared))));
+                    if (decoded && decoded.id && !deals.some(d => d.id === decoded.id)) {
+                        deals.unshift(decoded);
+                        saveDeals();
+                        showToast("📩 فاکتور امن فروشنده دریافت و باز شد!");
+                        switchTab('deals', document.querySelectorAll('.tab-btn')[1]);
+                    }
+                } catch (e) { console.error("Invalid share link"); }
+            }
+        }
+
         function saveDeals() {
-            localStorage.setItem('zamen_deals', JSON.stringify(deals));
+            localStorage.setItem('eipeta_deals_v2', JSON.stringify(deals));
             document.getElementById("dealCount").innerText = deals.length;
             renderDeals();
         }
@@ -282,7 +380,7 @@
             const t = document.getElementById("toast");
             t.innerText = msg;
             t.style.display = "block";
-            setTimeout(() => { t.style.display = "none"; }, 3000);
+            setTimeout(() => { t.style.display = "none"; }, 3200);
         }
 
         function switchTab(tabName, btn) {
@@ -310,6 +408,7 @@
             const title = document.getElementById('itemTitle').value.trim();
             const price = Number(document.getElementById('itemPrice').value);
             const days = document.getElementById('deliveryDays').value;
+            const shaba = document.getElementById('sellerShaba').value.trim() || "ثبت نشده";
             const desc = document.getElementById('itemDesc').value.trim() || "طبق توافق طرفین در چت ایتا";
 
             if (!title || price < 10000) {
@@ -318,13 +417,11 @@
             }
 
             const newDeal = {
-                id: "ZMN-" + Math.floor(1000 + Math.random() * 9000),
-                title,
-                price,
-                days,
-                desc,
+                id: "EPT-" + Math.floor(1000 + Math.random() * 9000),
+                title, price, days, shaba, desc,
                 status: "wait_pay",
-                trackingCode: ""
+                trackingCode: "",
+                disputeReason: ""
             };
 
             deals.unshift(newDeal);
@@ -332,9 +429,10 @@
 
             document.getElementById('itemTitle').value = "";
             document.getElementById('itemPrice').value = "";
+            document.getElementById('sellerShaba').value = "";
             document.getElementById('itemDesc').value = "";
 
-            showToast("✅ فاکتور امن ساخته شد! به تب معاملات منتقل شدید.");
+            showToast("✅ فاکتور ساخته شد! دکمه «اشتراک‌گذاری» را بزنید.");
             switchTab('deals', document.querySelectorAll('.tab-btn')[1]);
         }
 
@@ -354,21 +452,46 @@
             const msgs = {
                 locked: "🔒 مبلغ با موفقیت در حساب امانی قفل شد.",
                 shipped: "🚚 کد رهگیری ثبت شد و به خریدار اطلاع داده شد.",
-                done: "🎉 تحویل تأیید شد! مبلغ به حساب فروشنده آزاد شد.",
-                dispute: "⚖️ درخواست داوری ثبت شد و وجه مسدود باقی ماند."
+                done: "🎉 تحویل تأیید شد! مبلغ به شبای فروشنده آزاد شد."
             };
             showToast(msgs[newStatus] || "وضعیت به‌روزرسانی شد.");
         }
 
-        function copyDealInvite(deal) {
-            const text = `🛡️ فاکتور پرداخت امن «ضامن»\n📦 کالا: ${deal.title}\n💰 مبلغ: ${deal.price.toLocaleString('fa-IR')} تومان\n🔖 کد پیگیری: ${deal.id}\n\nبرای پرداخت امن و تضمین تحویل، وارد برنامک ضامن شوید.`;
-            navigator.clipboard?.writeText(text);
-            showToast("📋 متن فاکتور کپی شد! در پی‌وی خریدار ارسال کنید.");
+        function openDisputeModal(id) {
+            activeDisputeId = id;
+            document.getElementById('disputeModal').style.display = 'flex';
+        }
+        function closeDisputeModal() {
+            document.getElementById('disputeModal').style.display = 'none';
+            activeDisputeId = null;
+        }
+        function submitDispute() {
+            const deal = deals.find(d => d.id === activeDisputeId);
+            if (!deal) return;
+            deal.status = 'dispute';
+            deal.disputeReason = document.getElementById('disputeReason').value;
+            closeDisputeModal();
+            saveDeals();
+            showToast("⚖️ درخواست داوری ثبت شد و وجه مسدود باقی ماند.");
+        }
+
+        function shareDealLink(deal) {
+            const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(deal))));
+            const baseUrl = window.location.origin + window.location.pathname;
+            const shareUrl = `${baseUrl}?deal=${encoded}`;
+            const text = `🛡️ فاکتور پرداخت امن «ایپتا»\n📦 کالا: ${deal.title}\n💰 مبلغ: ${deal.price.toLocaleString('fa-IR')} تومان\n🔖 کد پیگیری: ${deal.id}\n\n🔗 مشاهده و پرداخت امن:\n${shareUrl}`;
+            
+            if (navigator.share) {
+                navigator.share({ title: 'فاکتور پرداخت امن ایپتا', text: text }).catch(() => {});
+            } else {
+                navigator.clipboard?.writeText(text);
+                showToast("📋 لینک اختصاصی فاکتور کپی شد! در پی‌وی خریدار بفرستید.");
+            }
         }
 
         function copyTrustLink() {
-            navigator.clipboard?.writeText("https://eitaa.com/myminiapp_app");
-            showToast("📋 لینک نشان اعتماد در حافظه کپی شد.");
+            navigator.clipboard?.writeText("https://eitaa.com/eipeitaa_app");
+            showToast("📋 لینک نشان اعتبار در حافظه کپی شد.");
         }
 
         function renderDeals() {
@@ -379,11 +502,11 @@
             }
 
             const statusMap = {
-                wait_pay: { text: "در انتظار واریز به امانت", cls: "st-wait-pay", step: 1 },
-                locked: { text: "وجه قفل شد (آماده ارسال)", cls: "st-locked", step: 2 },
-                shipped: { text: "ارسال شده (در انتظار تأیید)", cls: "st-shipped", step: 3 },
-                done: { text: "تکمیل و تسویه شده ✅", cls: "st-done", step: 4 },
-                dispute: { text: "در حال داوری و بررسی ⚖️", cls: "st-dispute", step: 3 }
+                wait_pay: { text: "در انتظار واریز", cls: "st-wait-pay", step: 1 },
+                locked: { text: "وجه قفل شد", cls: "st-locked", step: 2 },
+                shipped: { text: "ارسال شده", cls: "st-shipped", step: 3 },
+                done: { text: "تسویه شده ✅", cls: "st-done", step: 4 },
+                dispute: { text: "در حال داوری ⚖️", cls: "st-dispute", step: 3 }
             };
 
             container.innerHTML = deals.map(d => {
@@ -394,16 +517,59 @@
                     if (currentRole === 'buyer') {
                         actionButtons = `<button class="btn btn-primary" onclick="updateStatus('${d.id}', 'locked')">💳 پرداخت و قفل وجه در امانت</button>`;
                     } else {
-                        actionButtons = `<button class="btn btn-outline" onclick='copyDealInvite(${JSON.stringify(d)})'>📤 ارسال فاکتور برای خریدار</button>`;
+                        actionButtons = `<button class="btn btn-outline" onclick='shareDealLink(${JSON.stringify(d)})'>📤 اشتراک‌گذاری لینک فاکتور در چت ایتا</button>`;
                     }
                 } else if (d.status === 'locked') {
                     if (currentRole === 'seller') {
                         actionButtons = `<button class="btn btn-primary" onclick="updateStatus('${d.id}', 'shipped')">🚚 ثبت ارسال کالا و کد رهگیری</button>`;
                     } else {
-                        actionButtons = `<div style="font-size:12px; color:#1d4ed8; text-align:center; padding:8px; background:#eff6ff; border-radius:10px;">پول شما امن است؛ منتظر ثبت ارسال توسط فروشنده باشید.</div>`;
+                        actionButtons = `<div style="font-size:12px; color:#3b82f6; text-align:center; padding:8px; background:var(--input-bg); border-radius:10px;">پول شما نزد ایپتا امن است؛ منتظر ثبت ارسال باشید.</div>`;
                     }
                 } else if (d.status === 'shipped') {
                     if (currentRole === 'buyer') {
                         actionButtons = `
                             <button class="btn btn-success" onclick="updateStatus('${d.id}', 'done')">✅ کالا سالم رسید (آزادسازی وجه)</button>
-                            <button class="btn 
+                            <button class="btn btn-danger-outline" onclick="openDisputeModal('${d.id}')">⚠️ اعلام مغایرت و داوری</button>
+                        `;
+                    } else {
+                        actionButtons = `<div style="font-size:12px; color:#a855f7; text-align:center; padding:8px; background:var(--input-bg); border-radius:10px;">کد رهگیری (${d.trackingCode}) ثبت شد. در انتظار تأیید خریدار...</div>`;
+                    }
+                } else if (d.status === 'done') {
+                    actionButtons = `<div style="font-size:12px; color:var(--success); text-align:center; font-weight:700;">معامله با موفقیت تکمیل و به شبا تسویه شد.</div>`;
+                } else if (d.status === 'dispute') {
+                    actionButtons = `<div style="font-size:12px; color:var(--danger); text-align:center; font-weight:700;">دلیل توقف: ${d.disputeReason || "در حال بررسی کارشناس داوری"}</div>`;
+                }
+
+                return `
+                <div class="card">
+                    <div class="deal-header">
+                        <div>
+                            <div style="font-weight:800; font-size:14.5px; margin-bottom:4px;">${d.title}</div>
+                            <span class="deal-code">کد: ${d.id}</span>
+                        </div>
+                        <span class="status-pill ${st.cls}">${st.text}</span>
+                    </div>
+
+                    <div class="steps">
+                        <div class="step ${st.step >= 1 ? (st.step > 1 ? 'completed' : 'active') : ''}"><div class="step-dot">۱</div><div class="step-label">فاکتور</div></div>
+                        <div class="step ${st.step >= 2 ? (st.step > 2 ? 'completed' : 'active') : ''}"><div class="step-dot">۲</div><div class="step-label">امانت وجه</div></div>
+                        <div class="step ${st.step >= 3 ? (st.step > 3 ? 'completed' : 'active') : ''}"><div class="step-dot">۳</div><div class="step-label">ارسال کالا</div></div>
+                        <div class="step ${st.step >= 4 ? 'completed' : ''}"><div class="step-dot">۴</div><div class="step-label">تسویه</div></div>
+                    </div>
+
+                    <div class="info-row"><span>مبلغ معامله:</span><span class="price-tag">${d.price.toLocaleString('fa-IR')} تومان</span></div>
+                    <div class="info-row"><span>مهلت ارسال:</span><span>${d.days}</span></div>
+                    ${d.trackingCode ? `<div class="info-row"><span>کد رهگیری مرسوله:</span><span style="color:#a855f7;">${d.trackingCode}</span></div>` : ''}
+                    <div style="font-size:12px; color:var(--muted); background:var(--input-bg); padding:8px; border-radius:8px; margin:10px 0;">${d.desc}</div>
+
+                    ${actionButtons}
+                </div>`;
+            }).join('');
+        }
+
+        checkUrlDeal();
+        document.getElementById("dealCount").innerText = deals.length;
+        renderDeals();
+    </script>
+</body>
+</html>
