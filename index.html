@@ -368,4 +368,298 @@
             const candidates = [
                 window.location.search,
                 window.location.hash,
-                tg?.initDat
+                tg?.initDataUnsafe?.start_param || "",
+                tg?.initData || ""
+            ];
+            for (const src of candidates) {
+                if (!src) continue;
+                const decoded = (() => { try { return decodeURIComponent(src); } catch (e) { return src; } })();
+                const match = decoded.match(/EPT\d{4,10}/i);
+                if (match) return match[0].toUpperCase();
+            }
+            return null;
+        }
+
+        async function loadProfile() {
+            const res = await fetch(`${API_BASE}/api/profile?uid=${encodeURIComponent(eitaaUser.id)}`);
+            const data = await res.json();
+            if (data.user) {
+                document.getElementById("pName").value = data.user.full_name || "";
+                document.getElementById("pShop").value = data.user.shop_name || "";
+                document.getElementById("pMobile").value = data.user.mobile || "";
+                document.getElementById("pNid").value = data.user.national_id || "";
+            }
+            sellerShabas = data.shabas || [];
+            renderShabas();
+        }
+
+        async function saveProfile() {
+            const full_name = document.getElementById("pName").value.trim();
+            const shop_name = document.getElementById("pShop").value.trim();
+            const mobile = toEn(document.getElementById("pMobile").value).trim();
+            const national_id = toEn(document.getElementById("pNid").value).trim();
+            if (mobile && !isMobile(mobile)) return showToast("⚠️ شماره موبایل باید ۱۱ رقم و با 09 شروع شود.");
+            if (national_id && !isNid(national_id)) return showToast("⚠️ کد ملی وارد شده نامعتبر است.");
+
+            const res = await fetch(`${API_BASE}/api/profile`, {
+                method: "POST", headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ eitaa_id: eitaaUser.id, full_name, shop_name, mobile, national_id })
+            });
+            const d = await res.json();
+            if (!res.ok) return showToast("⚠️ " + (d.error || "خطا در ذخیره اطلاعات"));
+            showToast("✅ مشخصات حساب کاربری ذخیره شد.");
+        }
+
+        function renderShabas() {
+            const sel = document.getElementById("shabaSelect");
+            const list = document.getElementById("shabaList");
+            if (!sellerShabas.length) {
+                sel.innerHTML = `<option value="">ابتدا حساب بانکی ثبت کنید</option>`;
+                list.innerHTML = `<div style="font-size:12px;color:var(--muted);text-align:center;">هنوز حساب شبایی ثبت نشده است.</div>`;
+                return;
+            }
+            sel.innerHTML = sellerShabas.map(s => `<option value="${s.id}">${esc(s.owner_name)} (${s.shaba_number.slice(-6)})</option>`).join("");
+            list.innerHTML = sellerShabas.map(s => `
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:var(--input-bg);border-radius:10px;margin-bottom:8px;">
+                    <div><div style="font-weight:700;font-size:13px;">${esc(s.owner_name)}</div><div style="font-family:monospace;font-size:11px;direction:ltr;">${esc(s.shaba_number)}</div></div>
+                    <button class="btn btn-danger-outline btn-sm" style="margin:0;" onclick="delShaba(${s.id})">حذف</button>
+                </div>
+            `).join("");
+        }
+
+        async function saveShaba() {
+            const owner_name = document.getElementById("shabaOwner").value.trim();
+            const shaba_number = toEn(document.getElementById("shabaNumber").value).replace(/\s+/g, "").toUpperCase();
+            const national_id = toEn(document.getElementById("shabaNid").value).trim();
+            if (!owner_name) return showToast("⚠️ نام صاحب حساب را وارد کنید.");
+            if (!isShaba(shaba_number)) return showToast("⚠️ شماره شبا باید با IR شروع شود و ۲۴ رقم داشته باشد.");
+            if (national_id && !isNid(national_id)) return showToast("⚠️ کد ملی نامعتبر است.");
+
+            const res = await fetch(`${API_BASE}/api/shabas`, {
+                method: "POST", headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ eitaa_id: eitaaUser.id, owner_name, shaba_number, national_id })
+            });
+            if (!res.ok) return showToast("⚠️ خطا در ثبت شماره شبا");
+            closeModal("shabaModal"); loadProfile(); showToast("✅ شماره شبا با موفقیت ثبت شد.");
+        }
+
+        async function delShaba(id) {
+            await fetch(`${API_BASE}/api/shabas/${id}?uid=${encodeURIComponent(eitaaUser.id)}`, { method: "DELETE" });
+            loadProfile(); showToast("حساب بانکی حذف شد.");
+        }
+
+        async function createDeal() {
+            const title = document.getElementById("itemTitle").value.trim();
+            const price = Number(toEn(document.getElementById("itemPrice").value).replace(/[^0-9]/g, ""));
+            const fee_payer = document.getElementById("feePayer").value;
+            const shaba_id = document.getElementById("shabaSelect").value;
+            const delivery_days = document.getElementById("deliveryDays").value;
+            const expiry_hours = document.getElementById("expiryHours").value;
+            const description = document.getElementById("itemDesc").value.trim();
+
+            if (!title) return showToast("⚠️ عنوان کالا را وارد کنید.");
+            if (price < 10000 || price > 500000000) return showToast("⚠️ مبلغ باید بین ۱۰ هزار تا ۵۰۰ میلیون تومان باشد.");
+
+            const res = await fetch(`${API_BASE}/api/deals`, {
+                method: "POST", headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ seller_id: eitaaUser.id, seller_name: eitaaUser.name, title, price, fee_payer, shaba_id, delivery_days, expiry_hours, description })
+            });
+            const d = await res.json();
+            if (!res.ok) return showToast("⚠️ " + (d.error || "خطا در صدور فاکتور"));
+            document.getElementById("itemTitle").value = "";
+            document.getElementById("itemPrice").value = "";
+            document.getElementById("itemDesc").value = "";
+            showToast(`✅ فاکتور ${d.id} صادر شد.`);
+            switchTab("deals", document.querySelectorAll(".tab-btn")[1]);
+        }
+
+        async function loadSellerDeals() {
+            const res = await fetch(`${API_BASE}/api/deals?seller_id=${encodeURIComponent(eitaaUser.id)}`);
+            const data = await res.json();
+            sellerDeals = data.deals || [];
+            document.getElementById("dealCount").innerText = sellerDeals.length;
+            const box = document.getElementById("dealsList");
+            if (!sellerDeals.length) { box.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">هنوز فاکتوری صادر نکرده‌اید.</div>`; return; }
+
+            const stMap = {
+                wait_pay: ["در انتظار پرداخت", "st-wait_pay"], locked: ["مبلغ قفل شده", "st-locked"],
+                shipped: ["ارسال شده", "st-shipped"], done: ["تسویه شده", "st-done"], dispute: ["در حال داوری", "st-dispute"]
+            };
+            box.innerHTML = sellerDeals.map(d => {
+                const [stTxt, stCls] = stMap[d.status] || [d.status, "st-wait_pay"];
+                const { buyerPay } = calcFee(d.price, d.fee_payer);
+                let actions = "";
+                if (d.status === "wait_pay") {
+                    actions = `<button class="btn btn-primary" onclick="shareShortLink('${d.id}','${esc(d.title)}',${buyerPay})">ارسال فاکتور به خریدار</button>`;
+                } else if (d.status === "locked") {
+                    actions = `<button class="btn btn-info" onclick="activeDealId='${d.id}';openModal('shipModal')">ثبت اطلاعات مرسوله</button>`;
+                } else if (d.status === "shipped") {
+                    actions = `<div style="font-size:12px;color:#9333ea;text-align:center;">ارسال با ${esc(d.ship_method)} | کد رهگیری: <b>${esc(d.tracking_code)}</b></div>`;
+                }
+                return `
+                <div class="card">
+                    <div class="info-row"><b>${esc(d.title)}</b><span class="status-pill ${stCls}">${stTxt}</span></div>
+                    <div class="info-row"><span>شماره فاکتور:</span><span style="font-family:monospace;">${d.id}</span></div>
+                    <div class="info-row"><span>مبلغ قابل پرداخت:</span><span class="price-tag">${buyerPay.toLocaleString("fa-IR")} تومان</span></div>
+                    ${d.buyer_name ? `<div style="font-size:11.5px;background:var(--info-bg);color:var(--info);padding:8px;border-radius:8px;margin-bottom:8px;">گیرنده: ${esc(d.buyer_name)} (${esc(d.buyer_mobile)})<br>کدپستی: ${esc(d.buyer_postal_code)} | ${esc(d.buyer_address)}</div>` : ""}
+                    ${actions}
+                </div>`;
+            }).join("");
+        }
+
+        function shareShortLink(id, title, buyerPay) {
+            const shortUrl = `https://eitaa.com/${BOT_USERNAME}?startapp=${id}`;
+            const text = `فاکتور پرداخت امن «ایپتا»\nکالا: ${title}\nمبلغ: ${Number(buyerPay).toLocaleString("fa-IR")} تومان\nشماره فاکتور: ${id}\n\nجهت بررسی و پرداخت ایمن از طریق لینک بالا اقدام کنید.`;
+            const share = `https://eitaa.com/share/url?url=${encodeURIComponent(shortUrl)}&text=${encodeURIComponent(text)}`;
+            if (tg && tg.openEitaaLink) tg.openEitaaLink(share);
+            else window.open(share, "_blank");
+        }
+
+        async function confirmShipping() {
+            const code = toEn(document.getElementById("shipCode").value).trim();
+            if (code.length < 4) return showToast("⚠️ کد رهگیری معتبر وارد کنید.");
+            await fetch(`${API_BASE}/api/deals/ship`, {
+                method: "POST", headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ deal_id: activeDealId, seller_id: eitaaUser.id, ship_method: document.getElementById("shipMethod").value, tracking_code: code })
+            });
+            closeModal("shipModal"); loadSellerDeals(); showToast("✅ اطلاعات مرسوله ثبت شد.");
+        }
+
+        // ==================== صفحه اختصاصی خریدار ====================
+        async function openBuyerDeal(dealId) {
+            document.getElementById("mainHeader").classList.add("buyer-mode");
+            document.getElementById("modeBadge").innerText = "صفحه خریدار";
+            document.getElementById("sellerTabs").style.display = "none";
+            document.getElementById("sellerContainer").style.display = "none";
+            document.getElementById("buyerContainer").style.display = "block";
+            document.getElementById("welcomeText").innerText = "جزئیات سفارش را بررسی کرده و پرداخت امن را تکمیل کنید.";
+
+            const res = await fetch(`${API_BASE}/api/deals/${encodeURIComponent(dealId)}`);
+            const data = await res.json();
+            if (!res.ok || !data.deal) {
+                document.getElementById("buyerDealView").innerHTML = `<div class="card" style="text-align:center;color:var(--danger);">فاکتور مورد نظر یافت نشد.</div>`;
+                return;
+            }
+            buyerDeal = data.deal;
+            renderBuyerView();
+        }
+
+        function validateBuyerForm() {
+            const name = (document.getElementById("bName")?.value || "").trim();
+            const mob = toEn(document.getElementById("bPhone")?.value || "").trim();
+            const pc = toEn(document.getElementById("bPostal")?.value || "").trim();
+            const addr = (document.getElementById("bAddress")?.value || "").trim();
+            const c1 = document.getElementById("chkOrder")?.checked;
+            const c2 = document.getElementById("chkContract")?.checked;
+
+            const ok = name.length >= 3 && isMobile(mob) && isPostal(pc) && addr.length >= 10 && c1 && c2;
+            const btn = document.getElementById("btnBuyerPay");
+            if (btn) btn.disabled = !ok;
+        }
+
+        function renderBuyerView() {
+            const d = buyerDeal;
+            const { buyerPay } = calcFee(d.price, d.fee_payer);
+            const box = document.getElementById("buyerDealView");
+
+            if (d.status === "wait_pay") {
+                box.innerHTML = `
+                    <div class="card">
+                        <div class="card-title">جزئیات سفارش (${d.id})</div>
+                        <div class="info-row"><span>کالا:</span><span>${esc(d.title)}</span></div>
+                        <div class="info-row"><span>فروشنده:</span><span>${esc(d.seller_name || "فروشنده ایتا")}</span></div>
+                        <div class="info-row"><span>مهلت ارسال:</span><span>${esc(d.delivery_days)}</span></div>
+                        <div class="info-row"><span>مبلغ قابل پرداخت:</span><span class="price-tag">${buyerPay.toLocaleString("fa-IR")} تومان</span></div>
+                        <div style="font-size:12px;color:var(--muted);background:var(--input-bg);padding:9px;border-radius:9px;margin-top:6px;">${esc(d.description)}</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">مشخصات تحویل‌گیرنده</div>
+                        <div class="form-group"><label>نام و نام خانوادگی</label><input type="text" id="bName" oninput="validateBuyerForm()" placeholder="حداقل ۳ حرف"></div>
+                        <div class="form-group"><label>شماره موبایل (۱۱ رقم با 09)</label><input type="tel" id="bPhone" dir="ltr" maxlength="11" oninput="validateBuyerForm()" placeholder="09123456789"></div>
+                        <div class="form-group"><label>کد پستی (۱۰ رقم)</label><input type="tel" id="bPostal" dir="ltr" maxlength="10" oninput="validateBuyerForm()" placeholder="3711112345"></div>
+                        <div class="form-group"><label>آدرس دقیق (حداقل ۱۰ کاراکتر)</label><textarea id="bAddress" rows="2" oninput="validateBuyerForm()" placeholder="استان، شهر، خیابان، پلاک..."></textarea></div>
+                        <div class="form-group"><label>کد تخفیف (اختیاری)</label><input type="text" id="bDiscount" dir="ltr" placeholder="مثلاً: EITAA100"></div>
+                    </div>
+                    <div class="card">
+                        <label class="check-box-row"><input type="checkbox" id="chkOrder" onchange="validateBuyerForm()"><span>جزئیات کالا و مبلغ نهایی را بررسی و تأیید می‌کنم.</span></label>
+                        <label class="check-box-row"><input type="checkbox" id="chkContract" onchange="validateBuyerForm()"><span>قوانین حساب امانی ایپتا را می‌پذیرم.</span></label>
+                        <button class="btn btn-success" id="btnBuyerPay" disabled onclick="startZibalPayment()">تأیید و پرداخت امن (${buyerPay.toLocaleString("fa-IR")} تومان)</button>
+                    </div>`;
+            } else {
+                box.innerHTML = `
+                    <div class="card" id="invoiceCard">
+                        <div class="card-title">فاکتور رسمی پرداخت امن ایپتا</div>
+                        <div class="info-row"><span>شماره فاکتور:</span><span style="font-family:monospace;">${d.id}</span></div>
+                        <div class="info-row"><span>کالا:</span><span>${esc(d.title)}</span></div>
+                        <div class="info-row"><span>مبلغ قفل‌شده:</span><span>${buyerPay.toLocaleString("fa-IR")} تومان</span></div>
+                        <div class="info-row"><span>گیرنده:</span><span>${esc(d.buyer_name)} (${esc(d.buyer_mobile)})</span></div>
+                        <div class="info-row"><span>کد پستی:</span><span>${esc(d.buyer_postal_code)}</span></div>
+                        <div class="info-row"><span>وضعیت سفارش:</span><span>${d.status === "locked" ? "وجه قفل شده" : d.status === "shipped" ? "ارسال شده" : d.status === "done" ? "تکمیل شده" : "در حال داوری"}</span></div>
+                        ${d.tracking_code ? `<div class="info-row"><span>کد رهگیری مرسوله:</span><span style="font-family:monospace;color:var(--info);font-weight:800;">${esc(d.tracking_code)}</span></div>` : ""}
+                        <button class="btn btn-outline no-print" onclick="window.print()">دریافت فاکتور رسمی (PDF)</button>
+                    </div>
+                    ${d.status === "shipped" ? `
+                    <div class="card no-print">
+                        <button class="btn btn-success" onclick="releaseFunds()">تأیید تحویل و آزادسازی وجه</button>
+                        <button class="btn btn-danger-outline" onclick="openModal('disputeModal')">ثبت مغایرت و درخواست داوری</button>
+                    </div>` : ""}`;
+            }
+        }
+
+        async function startZibalPayment() {
+            const payload = {
+                deal_id: buyerDeal.id,
+                buyer_id: eitaaUser.id,
+                buyer_name: document.getElementById("bName").value.trim(),
+                buyer_mobile: toEn(document.getElementById("bPhone").value).trim(),
+                buyer_postal_code: toEn(document.getElementById("bPostal").value).trim(),
+                buyer_address: document.getElementById("bAddress").value.trim(),
+                discount_code: (document.getElementById("bDiscount").value || "").trim()
+            };
+            const res = await fetch(`${API_BASE}/api/pay/request`, {
+                method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (!res.ok) return showToast("⚠️ " + (data.error || "خطا در اتصال به درگاه"));
+            if (data.free) {
+                showToast("✅ کد تخفیف اعمال شد و مبلغ سفارش قفل گردید.");
+                openBuyerDeal(buyerDeal.id);
+                return;
+            }
+            if (data.payUrl) {
+                if (tg && tg.openLink) tg.openLink(data.payUrl, { try_browser: true });
+                else window.open(data.payUrl, "_blank");
+            }
+        }
+
+        async function releaseFunds() {
+            await fetch(`${API_BASE}/api/deals/release`, {
+                method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ deal_id: buyerDeal.id })
+            });
+            showToast("✅ تحویل تأیید و وجه به حساب فروشنده آزاد شد.");
+            openBuyerDeal(buyerDeal.id);
+        }
+
+        async function submitDispute() {
+            await fetch(`${API_BASE}/api/deals/dispute`, {
+                method: "POST", headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ deal_id: buyerDeal.id, reason: document.getElementById("disputeReason").value, note: document.getElementById("disputeNote").value })
+            });
+            closeModal("disputeModal"); showToast("✅ درخواست داوری ثبت شد.");
+            openBuyerDeal(buyerDeal.id);
+        }
+
+        function initApp() {
+            document.getElementById("welcomeText").innerText = `سلام ${eitaaUser.name}؛ متصل به دیتابیس زنده ایپتا.`;
+            const dealId = extractDealIdFromStart();
+            if (dealId) {
+                openBuyerDeal(dealId);
+            } else {
+                loadProfile();
+                loadSellerDeals();
+            }
+        }
+        initApp();
+    </script>
+</body>
+</html>
