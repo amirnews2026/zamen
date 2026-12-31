@@ -1,222 +1,275 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>ایپتا | پرداخت امن خریدار</title>
-    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
-    <style>
-        :root { --success: #16a34a; --danger: #dc2626; --info: #2563eb; --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --input-bg: #f8fafc; }
-        body.dark { --bg: #0b1120; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --border: #334155; --input-bg: #0f172a; }
-        * { box-sizing: border-box; font-family: 'Vazirmatn', sans-serif; }
-        body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 50px; min-height: 100vh; }
-        .header { background: linear-gradient(135deg, #15803d 0%, #16a34a 100%); color: white; padding: 20px 16px 26px; border-radius: 0 0 26px 26px; }
-        .header-top { display: flex; justify-content: space-between; align-items: center; max-width: 520px; margin: 0 auto; }
-        .icon-btn { background: rgba(255,255,255,0.2); border: none; color: white; border-radius: 50%; width: 32px; height: 32px; cursor: pointer; font-size: 14px; }
-        .container { padding: 14px; max-width: 520px; margin: 0 auto; }
-        .card { background: var(--card); border-radius: 18px; padding: 16px; margin-bottom: 14px; border: 1px solid var(--border); }
-        .card-title { font-size: 14.5px; font-weight: 800; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
-        .info-row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; }
-        .info-row span:first-child { color: var(--muted); }
-        .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
-        .gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); cursor: pointer; }
-        .form-group { margin-bottom: 12px; }
-        label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
-        input[type="text"], input[type="tel"], textarea { width: 100%; padding: 11px; border: 1.5px solid var(--border); border-radius: 12px; background: var(--input-bg); color: var(--text); font-size: 13.5px; }
-        .btn { width: 100%; padding: 12.5px; border: none; border-radius: 12px; font-size: 13.5px; font-weight: 700; cursor: pointer; margin-top: 6px; }
-        .btn-success { background: var(--success); color: white; }
-        .btn-danger { background: var(--danger); color: white; }
-        .btn-success:disabled { opacity: 0.45; cursor: not-allowed; }
-        .btn-outline { background: transparent; color: var(--success); border: 1.5px solid var(--success); }
-        .check-box { display: flex; gap: 10px; padding: 11px; background: var(--input-bg); border-radius: 12px; margin-bottom: 9px; font-size: 12px; align-items: flex-start; }
-        .timer { font-size: 11.5px; background: #fef3c7; color: #b45309; padding: 4px 10px; border-radius: 20px; font-weight: 700; }
-        .modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.72); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 14px; }
-        .modal { background: var(--card); border-radius: 20px; padding: 20px; width: 100%; max-width: 400px; text-align: center; border: 1px solid var(--border); }
-        .bank-badge { background: linear-gradient(135deg,#0f172a,#1e3a8a); color: #fff; padding: 14px; border-radius: 14px; margin-bottom: 14px; }
-        .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #0f172a; color: white; padding: 10px 18px; border-radius: 30px; font-size: 12px; display: none; z-index: 1500; }
-        @media print { .header, .no-print, .toast, .modal-overlay { display: none !important; } }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>پرداخت امن ایپتا | فاکتور خریدار</title>
+  <script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
+  <style>
+    :root{--bg:#f8fafc;--card:#ffffff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--pri:#ea580c;--ok:#059669;--err:#dc2626}
+    body.dark{--bg:#0b1120;--card:#111827;--text:#f8fafc;--muted:#94a3b8;--border:#1f2937}
+    *{box-sizing:border-box;font-family:tahoma,system-ui,sans-serif}
+    body{margin:0;background:var(--bg);color:var(--text)}
+    .wrap{max-width:520px;margin:0 auto;padding:14px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:12px}
+    input,select,textarea{width:100%;padding:11px;border:1px solid var(--border);border-radius:11px;background:var(--bg);color:var(--text);margin:6px 0 10px;font-size:14px}
+    .btn{width:100%;padding:12px;border:none;border-radius:12px;font-weight:700;cursor:pointer;font-size:14px;margin-top:6px}
+    .btn-p{background:var(--pri);color:#fff}.btn-ok{background:var(--ok);color:#fff}.btn-d{background:#fee2e2;color:#b91c1c}.btn-g{background:var(--border);color:var(--text)}
+    .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+    .muted{color:var(--muted);font-size:12px}
+    .badge{padding:4px 10px;border-radius:99px;font-size:11px;font-weight:700}
+    .gal img{width:84px;height:84px;object-fit:cover;border-radius:12px;cursor:pointer;border:1px solid var(--border)}
+    .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;padding:16px;z-index:99}
+    .modal{background:var(--card);color:var(--text);border-radius:16px;padding:18px;width:100%;max-width:460px;max-height:85vh;overflow-y:auto}
+    .hide{display:none!important}
+    .link-txt{color:var(--pri);text-decoration:underline;cursor:pointer;font-weight:700}
+    .toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;z-index:200;display:none}
+  </style>
 </head>
 <body>
-    <div class="header">
-        <div class="header-top">
-            <div style="font-weight:900;font-size:19px;">🛡️ ایپتا</div>
-            <div style="display:flex;gap:8px;align-items:center;">
-                <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
-                <div style="background:rgba(255,255,255,0.2);padding:4px 12px;border-radius:20px;font-size:11.5px;">پرداخت امن خریدار</div>
-            </div>
-        </div>
+<div id="toast" class="toast"></div>
+<div class="wrap">
+  <div class="row between" style="padding:8px 0 12px">
+    <div style="font-weight:900;font-size:18px;color:var(--pri)">🛡️ پرداخت امن ایپتا</div>
+    <button class="btn btn-g" style="width:auto;padding:6px 10px;margin:0" onclick="toggleTheme()">🌓</button>
+  </div>
+  <div id="main"><div class="card muted">در حال دریافت اطلاعات فاکتور...</div></div>
+</div>
+
+<div id="modalBg" class="modal-bg hide" onclick="if(event.target===this)closeModal()">
+  <div id="modalBody" class="modal"></div>
+</div>
+<canvas id="receiptCanvas" width="700" height="900" class="hide"></canvas>
+
+<script>
+const API_URL = "https://eipeta-api-v3.amirnews2026.workers.dev";
+const DEAL_ID = new URLSearchParams(location.search).get("id");
+try { if(window.Eitaa?.WebApp){ Eitaa.WebApp.ready(); Eitaa.WebApp.expand(); } } catch {}
+if (localStorage.getItem("ep_dark") === "1") document.body.classList.add("dark");
+function toggleTheme(){ document.body.classList.toggle("dark"); localStorage.setItem("ep_dark", document.body.classList.contains("dark")?"1":"0"); }
+function toast(m){ const t=document.getElementById("toast"); t.textContent=m; t.style.display="block"; setTimeout(()=>t.style.display="none",3200); }
+function esc(s){ return String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
+function fmt(n){ return Number(n||0).toLocaleString("fa-IR"); }
+function openModal(h){ modalBody.innerHTML=h; modalBg.classList.remove("hide"); }
+function closeModal(){ modalBg.classList.add("hide"); }
+
+let CUR = null;
+
+function openImg(src){
+  openModal(`<img src="${src}" style="width:100%;border-radius:12px" /><button class="btn btn-g" onclick="closeModal()">بستن</button>`);
+}
+
+function openTerms(){
+  openModal(`
+    <h3 style="margin-top:0">📜 قوانین حمایت از خریدار در ایپتا</h3>
+    <p style="font-size:13px;line-height:1.9">وجه پرداختی شما تا زمان تحویل کالا و تأیید سلامت آن نزد ایپتا به امانت می‌ماند. پس از ثبت ارسال، ۴۸ ساعت فرصت بررسی دارید و در صورت مغایرت می‌توانید با ذکر علت و عکس، درخواست داوری ثبت کنید. در صورت رأی به عودت، مبلغ به همان شماره کارت پرداخت‌کننده بازگشت داده می‌شود.</p>
+    <button class="btn btn-p" onclick="closeModal()">بستن</button>
+  `);
+}
+
+async function load(){
+  if(!DEAL_ID){ main.innerHTML=`<div class="card">شناسه فاکتور در لینک وجود ندارد.</div>`; return; }
+  try {
+    const res = await fetch(API_URL + "/api/deals/" + encodeURIComponent(DEAL_ID));
+    const data = await res.json();
+    if(!res.ok) throw new Error(data.error);
+    CUR = data;
+    render(data);
+  } catch(e) {
+    main.innerHTML = `<div class="card" style="color:var(--err)">خطا: ${esc(e.message || "عدم اتصال به سرور")}</div>`;
+  }
+}
+
+function render({deal:d, seller_trust:st, milestones:ms, events:ev}){
+  // اگر لینک فروش ثابت باشد، خریدار با یک کلیک فاکتور اختصاصی خود را می‌سازد
+  if(d.is_template){
+    main.innerHTML = `
+      <div class="card">
+        <span class="badge" style="background:#fef3c7;color:#92400e">لینک فروش ثابت ایپتا</span>
+        <h2 style="margin:10px 0 6px">${esc(d.title)}</h2>
+        <p class="muted">${esc(d.description||"")}</p>
+        <div style="font-size:18px;font-weight:900;color:var(--pri);margin:12px 0">${fmt(d.buyer_pay_amount)} تومان</div>
+        <button class="btn btn-p" onclick="cloneAndStart('${d.id}')">ایجاد فاکتور اختصاصی و پرداخت امن</button>
+      </div>`;
+    return;
+  }
+
+  const imgs = JSON.parse(d.images_json || "[]");
+  const stLabels = {
+    wait_pay:["در انتظار پرداخت","#fef3c7","#92400e"],
+    locked:["مبلغ در امانت ایپتا 🔒","#dbeafe","#1e40af"],
+    shipped:["ارسال شده توسط فروشنده 📦","#e0e7ff","#3730a3"],
+    done:["معامله تکمیل و تسویه شد ✅","#d1fae5","#065f46"],
+    dispute:["در حال بررسی و داوری ⚠️","#fee2e2","#991b1b"],
+    refunded:["وجه به کارت شما عودت داده شد ↩️","#f3e8ff","#6b21a8"],
+    expired:["مهلت پرداخت منقضی شده ⌛","#e2e8f0","#475569"]
+  };
+  const [stTxt, stBg, stCol] = stLabels[d.status] || [d.status,"#eee","#333"];
+  const rate = st?.total ? Math.round(((st.done_cnt||0) / st.total) * 100) : 100;
+
+  let actionHtml = "";
+  if(d.status === "wait_pay"){
+    actionHtml = `
+      <div class="card">
+        <h4 style="margin:0 0 8px">مشخصات خریدار و پرداخت امانی</h4>
+        <input id="bName" placeholder="نام و نام خانوادگی شما" />
+        <input id="bMob" placeholder="شماره موبایل (09xxxxxxxxx)" inputmode="numeric" maxlength="11" />
+        <input id="bCoup" placeholder="کد تخفیف کارمزد (مثلاً EITAA100)" />
+        <label class="row" style="font-size:12px;margin:6px 0">
+          <input id="bTerms" type="checkbox" style="width:auto;margin:0" />
+          <span><span class="link-txt" onclick="openTerms()">قوانین و مقررات پرداخت امن</span> را می‌پذیرم.</span>
+        </label>
+        <button class="btn btn-p" onclick="openShaparak()">پرداخت امن در درگاه شاپرک (${fmt(d.buyer_pay_amount)} تومان)</button>
+      </div>`;
+  } else if(d.status === "expired"){
+    actionHtml = `<div class="card" style="background:#f1f5f9;color:#475569"><b>مهلت پرداخت این فاکتور به پایان رسیده است.</b> لطفاً از فروشنده بخواهید فاکتور جدیدی صادر کند.</div>`;
+  } else if(d.status === "locked" || d.status === "shipped"){
+    const remH = d.auto_release_at ? Math.max(0, Math.ceil((d.auto_release_at - Date.now())/3600000)) : null;
+    actionHtml = `
+      <div class="card">
+        ${d.delivery_otp ? `<div style="background:#ecfdf5;border:1px dashed #059669;padding:12px;border-radius:12px;text-align:center;margin-bottom:10px">
+          <div class="muted">کد تحویل حضوری (فقط پس از دریافت کالا به فروشنده دهید):</div>
+          <div style="font-size:26px;font-weight:900;letter-spacing:6px;color:#059669">${esc(d.delivery_otp)}</div>
+        </div>` : ""}
+        ${d.tracking_code ? `<div class="muted" style="margin-bottom:8px">📦 کد رهگیری ارسال: <b>${esc(d.tracking_code)}</b> ${remH!==null?`| مهلت بررسی باقی‌مانده: <b>${remH} ساعت</b>`:""}</div>` : `<div class="muted" style="margin-bottom:8px">در انتظار ثبت ارسال توسط فروشنده...</div>`}
+        ${ms.length ? `<div><b>فازهای پرداخت مرحله‌ای:</b>${ms.map(m=>`
+          <div class="row between" style="padding:8px 0;border-bottom:1px solid var(--border);font-size:13px">
+            <span>${esc(m.title)} (${fmt(m.amount)} ت)</span>
+            ${m.status==="locked"?`<button class="btn btn-ok" style="width:auto;padding:6px 10px;margin:0" onclick="confirmRelease('${m.id}')">آزادسازی فاز</button>`:`<span style="color:var(--ok)">آزاد شد ✅</span>`}
+          </div>`).join("")}</div>` : `<button class="btn btn-ok" onclick="confirmRelease()">✅ تأیید تحویل کالا و آزادسازی وجه</button>`}
+        <button class="btn btn-d" onclick="openDispute()">⚠️ ثبت مغایرت و درخواست داوری</button>
+        <button class="btn btn-g" onclick="downloadReceipt()">🖼️ دانلود رسید تصویری پرداخت</button>
+      </div>`;
+  } else if(d.status === "dispute"){
+    actionHtml = `<div class="card" style="border-color:var(--err)"><b>پرونده در حال بررسی توسط داور ایپتا است.</b><p class="muted">علت ثبت‌شده: ${esc(d.dispute_reason||"")} — ${esc(d.dispute_note||"")}</p></div>`;
+  } else if(d.status === "refunded"){
+    actionHtml = `<div class="card" style="border-color:#7e22ce"><b>رأی داور: عودت وجه به خریدار ↩️</b><p class="muted">توضیح داور: ${esc(d.admin_verdict_note||"مبلغ به کارت پرداخت‌کننده عودت داده شد.")}</p></div>`;
+  } else if(d.status === "done"){
+    actionHtml = `<div class="card" style="border-color:var(--ok)"><b>معامله با موفقیت تکمیل شد ✅</b><button class="btn btn-g" onclick="downloadReceipt()">🖼️ دانلود رسید تصویری</button></div>`;
+  }
+
+  main.innerHTML = `
+    <div class="card">
+      <div class="row between">
+        <span class="muted">شناسه: <b>${d.id}</b></span>
+        <span class="badge" style="background:${stBg};color:${stCol}">${stTxt}</span>
+      </div>
+      <h2 style="margin:10px 0 6px">${esc(d.title)}</h2>
+      <p class="muted" style="line-height:1.7">${esc(d.description||"")}</p>
+      ${imgs.length ? `<div class="row gal" style="margin:10px 0">${imgs.map(s=>`<img src="${s}" onclick="openImg('${s}')" />`).join("")}</div>`:""}
+      <hr style="border:none;border-top:1px solid var(--border);margin:12px 0" />
+      <div class="row between" style="font-size:13px"><span>مبلغ پایه کالا:</span><b>${fmt(d.price)} تومان</b></div>
+      <div class="row between" style="font-size:13px;margin:4px 0"><span>کارمزد امانت‌داری:</span><span>${fmt(d.fee_amount)} تومان</span></div>
+      <div class="row between" style="font-size:15px;color:var(--pri);margin-top:6px"><b>مبلغ قابل پرداخت:</b><b>${fmt(d.buyer_pay_amount)} تومان</b></div>
+      <div style="margin-top:10px;padding:8px 10px;background:var(--bg);border-radius:10px;font-size:12px">
+        🛡️ <b>نشان اعتماد فروشنده:</b> ${esc(d.seller_name)} | سطح احراز ${d.seller_kyc} | معاملات موفق: ${fmt(st?.done_cnt||0)} (${rate}٪ رضایت)
+      </div>
     </div>
-
-    <div class="container" id="view"><div class="card" style="text-align:center;">در حال دریافت اطلاعات فاکتور...</div></div>
-
-    <!-- مودال شبیه‌سازی درگاه بانکی شاپرک (Sandbox) -->
-    <div class="modal-overlay" id="gatewayModal">
-        <div class="modal">
-            <div class="bank-badge">
-                <div style="font-size:12px;opacity:0.85;">درگاه پرداخت آزمایشی شاپرک (Sandbox)</div>
-                <div style="font-size:19px;font-weight:900;margin:6px 0;" id="gwAmount">-</div>
-                <div style="font-size:11.5px;">شماره فاکتور: <b id="gwDealId">-</b> | زمان باقی‌مانده: <b id="gwTimer">10:00</b></div>
-            </div>
-            <div style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">
-                این صفحه جهت تست و داوری رویداد ایتا طراحی شده است. پس از تأیید، مبلغ در حساب امانی ایپتا <b>قفل</b> می‌شود.
-            </div>
-            <button class="btn btn-success" id="gwPayBtn" onclick="confirmSandboxPay()">پرداخت موفق (آزمایشی)</button>
-            <button class="btn btn-outline" style="color:var(--danger);border-color:var(--danger);" onclick="closeGateway()">انصراف از پرداخت</button>
-        </div>
+    ${actionHtml}
+    <div class="card">
+      <h4 style="margin:0 0 8px">⏱️ تاریخچه ممیزی معامله (Audit Trail)</h4>
+      ${ev.map(e=>`<div style="font-size:12px;padding:6px 0;border-bottom:1px solid var(--border)"><b>${esc(e.description)}</b><div class="muted">${esc(e.created_at)}</div></div>`).join("") || `<div class="muted">رویدادی ثبت نشده.</div>`}
     </div>
+  `;
+}
 
-    <div class="toast" id="toast"></div>
+async function cloneAndStart(tplId){
+  const res = await fetch(API_URL + "/api/deals/clone/" + tplId, { method:"POST" });
+  const d = await res.json();
+  if(d.ok) location.replace("buyer.html?id=" + d.id);
+}
 
-    <script>
-        const API_BASE = "https://white-poetry-582ceipeta-ap.a09552492.workers.dev";
-        let deal = null, gwInterval = null;
-        function esc(s) { return String(s ?? "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
-        function toEn(s) { return String(s || "").replace(/[۰-۹]/g, d => d.charCodeAt(0) - 1776); }
-        function showToast(m) { const t = document.getElementById("toast"); t.innerText = m; t.style.display = "block"; setTimeout(() => t.style.display = "none", 3200); }
-        function toggleTheme() { document.body.classList.toggle("dark"); document.getElementById("themeBtn").innerText = document.body.classList.contains("dark") ? "☀️" : "🌙"; }
-        function calcFeeDetails(price, payer) {
-            const fee = Math.round(price * 0.01);
-            const buyerFee = payer === "buyer" ? fee : payer === "split" ? Math.round(fee / 2) : 0;
-            return { price, buyerFee, total: price + buyerFee };
-        }
+function openShaparak(){
+  if(!bName.value.trim() || !/^09\d{9}$/.test(bMob.value.trim())) return toast("نام و شماره موبایل معتبر وارد کنید.");
+  if(!bTerms.checked) return toast("ابتدا قوانین و مقررات را تأیید کنید.");
+  openModal(`
+    <h3 style="margin-top:0">💳 درگاه آزمایشی شاپرک (سندباکس)</h3>
+    <p class="muted">برای شبیه‌سازی پرداخت امن و ثبت ۴ رقم آخر کارت جهت جلوگیری از کلاهبرداری مثلثی:</p>
+    <input id="cLast4" placeholder="۴ رقم آخر کارت بانکی (مثلاً 4821)" maxlength="4" inputmode="numeric" value="4821" />
+    <button class="btn btn-ok" onclick="doPay()">تأیید و پرداخت امن</button>
+    <button class="btn btn-g" onclick="closeModal()">انصراف</button>
+  `);
+}
 
-        async function loadDeal() {
-            const id = (new URLSearchParams(location.search).get("id") || "").toUpperCase();
-            if (!id) { document.getElementById("view").innerHTML = `<div class="card" style="text-align:center;color:var(--danger);">لینک فاکتور نامعتبر است.</div>`; return; }
-            const res = await fetch(`${API_BASE}/api/deals/${id}`);
-            const data = await res.json();
-            if (!res.ok || !data.deal) { document.getElementById("view").innerHTML = `<div class="card" style="text-align:center;color:var(--danger);">فاکتور یافت نشد.</div>`; return; }
-            deal = data.deal; render();
-        }
+async function doPay(){
+  const res = await fetch(API_URL + "/api/deals/pay", {
+    method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({ deal_id: DEAL_ID, buyer_name: bName.value, buyer_mobile: bMob.value, coupon: bCoup.value, card_last4: cLast4.value })
+  });
+  const d = await res.json();
+  if(!res.ok) return toast(d.error || "خطا در پرداخت");
+  closeModal(); toast("پرداخت با موفقیت انجام شد! کد پیگیری: " + d.pay_track_id); load();
+}
 
-        function checkForm() {
-            const ok = document.getElementById("bName").value.trim().length >= 3 &&
-                /^09\d{9}$/.test(toEn(document.getElementById("bPhone").value).trim()) &&
-                /^\d{10}$/.test(toEn(document.getElementById("bPostal").value).trim()) &&
-                document.getElementById("bAddr").value.trim().length >= 10 &&
-                document.getElementById("c1").checked && document.getElementById("c2").checked;
-            document.getElementById("payBtn").disabled = !ok;
-        }
+function confirmRelease(msId){
+  openModal(`
+    <h3 style="margin-top:0">⚠️ تأیید نهایی آزادسازی وجه</h3>
+    <p style="font-size:13px;line-height:1.8">آیا کالا/خدمت را به‌طور کامل و سالم تحویل گرفته‌اید؟ پس از تأیید، وجه به کیف پول فروشنده منتقل شده و قابل بازگشت نیست.</p>
+    <button class="btn btn-ok" onclick="doRelease('${msId||""}')">بله، کاملاً سالم است و آزاد شود</button>
+    <button class="btn btn-g" onclick="closeModal()">انصراف</button>
+  `);
+}
+async function doRelease(msId){
+  const res = await fetch(API_URL + "/api/deals/release", {
+    method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({ deal_id: DEAL_ID, milestone_id: msId || undefined })
+  });
+  const d = await res.json();
+  if(!res.ok) return toast(d.error);
+  closeModal(); toast("وجه با موفقیت آزاد شد."); load();
+}
 
-        function render() {
-            const d = deal, { price, buyerFee, total } = calcFeeDetails(d.price, d.fee_payer);
-            const imgs = JSON.parse(d.images_json || "[]");
-            const imgHtml = imgs.length ? `<div class="card"><div class="card-title">تصاویر محصول (${imgs.length})</div><div class="gallery">${imgs.map(s => `<img src="${s}" onclick="window.open('${s}')">`).join("")}</div></div>` : "";
+function openDispute(){
+  openModal(`
+    <h3 style="margin-top:0">⚠️ ثبت مغایرت و درخواست داوری</h3>
+    <select id="dpReason">
+      <option value="عدم ارسال کالا">عدم ارسال کالا در زمان مقرر</option>
+      <option value="مغایرت کالا با توضیحات">مغایرت کالا با توضیحات یا عکس</option>
+      <option value="آسیب‌دیدگی یا خرابی">کالا خراب یا آسیب‌دیده است</option>
+      <option value="کسری اقلام">کسری اقلام سفارش</option>
+    </select>
+    <textarea id="dpNote" rows="3" placeholder="توضیحات دقیق مغایرت را بنویسید (الزامی، حداقل ۱۰ کاراکتر)..."></textarea>
+    <label class="muted">آپلود عکس مستندات ایراد (حداکثر ۳ عکس):</label>
+    <input id="dpImgs" type="file" accept="image/*" multiple />
+    <button class="btn btn-d" onclick="doDispute()">ثبت رسمی مغایرت</button>
+  `);
+}
+async function doDispute(){
+  const imgs = [];
+  for(const f of Array.from(dpImgs.files||[]).slice(0,3)){
+    imgs.push(await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f);}));
+  }
+  const res = await fetch(API_URL + "/api/deals/dispute", {
+    method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({ deal_id: DEAL_ID, reason: dpReason.value, note: dpNote.value, dispute_images: imgs })
+  });
+  const d = await res.json();
+  if(!res.ok) return toast(d.error);
+  closeModal(); toast("مغایرت ثبت شد و وجه تا زمان داوری مسدود ماند."); load();
+}
 
-            if (d.status === "wait_pay") {
-                const leftMs = d.expires_at ? Math.max(0, d.expires_at - Date.now()) : 0;
-                const expired = d.expires_at && leftMs <= 0;
-                const leftHrs = Math.ceil(leftMs / 3600000);
-                document.getElementById("view").innerHTML = `
-                    <div class="card">
-                        <div class="card-title"><span>جزئیات سفارش (${d.id})</span>${d.expires_at ? `<span class="timer">${expired ? "منقضی شده" : `اعتبار: ${leftHrs} ساعت`}</span>` : ""}</div>
-                        <div class="info-row"><span>کالا:</span><b>${esc(d.title)}</b></div>
-                        <div class="info-row"><span>فروشنده:</span><b>${esc(d.seller_name)}</b></div>
-                        <div class="info-row"><span>مهلت ارسال:</span><b>${esc(d.delivery_days)}</b></div>
-                        <div class="info-row"><span>قیمت کالا:</span><b>${price.toLocaleString("fa-IR")} تومان</b></div>
-                        <div class="info-row"><span>کارمزد تضمین امنیت (سهم خریدار):</span><b>${buyerFee.toLocaleString("fa-IR")} تومان</b></div>
-                        <div class="info-row" style="border-top:1px dashed var(--border);padding-top:8px;"><span>مبلغ نهایی قابل پرداخت:</span><b style="color:var(--success);font-size:15.5px;">${total.toLocaleString("fa-IR")} تومان</b></div>
-                        ${d.description ? `<div style="font-size:12px;background:var(--input-bg);padding:10px;border-radius:10px;">${esc(d.description)}</div>` : ""}
-                    </div>
-                    ${imgHtml}
-                    <div class="card">
-                        <div class="card-title">مشخصات تحویل‌گیرنده</div>
-                        <div class="form-group"><label>نام و نام خانوادگی</label><input type="text" id="bName" oninput="checkForm()"></div>
-                        <div class="form-group"><label>موبایل (۱۱ رقم با 09)</label><input type="tel" id="bPhone" dir="ltr" maxlength="11" oninput="checkForm()"></div>
-                        <div class="form-group"><label>کد پستی (۱۰ رقم)</label><input type="tel" id="bPostal" dir="ltr" maxlength="10" oninput="checkForm()"></div>
-                        <div class="form-group"><label>آدرس دقیق</label><textarea id="bAddr" rows="2" oninput="checkForm()"></textarea></div>
-                        <div class="form-group"><label>کد تخفیف (اختیاری)</label><input type="text" id="bDisc" dir="ltr" placeholder="EITAA100"></div>
-                        <label class="check-box"><input type="checkbox" id="c1" onchange="checkForm()"><span>جزئیات کالا، مبلغ و تصاویر محصول را بررسی و تأیید می‌کنم.</span></label>
-                        <label class="check-box"><input type="checkbox" id="c2" onchange="checkForm()"><span>قوانین حساب امانی ایپتا را می‌پذیرم.</span></label>
-                        <button class="btn btn-success" id="payBtn" disabled onclick="openGateway(${total})">تأیید و پرداخت امن (${total.toLocaleString("fa-IR")} تومان)</button>
-                    </div>`;
-            } else {
-                document.getElementById("view").innerHTML = `
-                    <div class="card">
-                        <div class="card-title">فاکتور رسمی پرداخت امن ایپتا</div>
-                        <div class="info-row"><span>شماره فاکتور:</span><b>${d.id}</b></div>
-                        <div class="info-row"><span>کالا:</span><b>${esc(d.title)}</b></div>
-                        <div class="info-row"><span>مبلغ قفل‌شده:</span><b>${total.toLocaleString("fa-IR")} تومان</b></div>
-                        <div class="info-row"><span>گیرنده:</span><b>${esc(d.buyer_name)} (${esc(d.buyer_mobile)})</b></div>
-                        <div class="info-row"><span>کد رهگیری پرداخت:</span><b>${esc(d.pay_track_id || "-")}</b></div>
-                        <div class="info-row"><span>وضعیت:</span><b>${d.status === "locked" ? "وجه قفل شد" : d.status === "shipped" ? "ارسال شده" : d.status === "done" ? "تکمیل شده" : "در حال داوری"}</b></div>
-                        ${d.tracking_code ? `<div class="info-row"><span>کد رهگیری مرسوله:</span><b style="color:var(--info);">${esc(d.tracking_code)}</b></div>` : ""}
-                        <button class="btn btn-outline no-print" onclick="window.print()">دریافت فاکتور رسمی (PDF)</button>
-                    </div>
-                    ${imgHtml}
-                    ${d.status === "shipped" ? `
-                    <div class="card no-print">
-                        <div class="card-title">تأیید تحویل کالا یا ثبت اعتراض</div>
-                        <div class="form-group"><label>جهت امنیت، شماره موبایل خریدار را مجدد وارد کنید</label><input type="tel" id="verifyMobile" dir="ltr" maxlength="11" placeholder="09123456789"></div>
-                        <button class="btn btn-success" onclick="release()">تأیید تحویل و آزادسازی وجه</button>
-                        <button class="btn btn-danger" onclick="dispute()">ثبت مغایرت و ارجاع به داوری</button>
-                    </div>` : ""}`;
-            }
-        }
+function downloadReceipt(){
+  const d = CUR.deal, c = receiptCanvas, ctx = c.getContext("2d");
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(0,0,700,900);
+  ctx.fillStyle = "#0f172a"; ctx.fillRect(0,0,700,150);
+  ctx.fillStyle = "#ffffff"; ctx.font = "bold 36px tahoma"; ctx.textAlign = "center";
+  ctx.fillText("🛡️ رسید پرداخت امن ایپتا", 350, 88);
+  ctx.fillStyle = "#0f172a"; ctx.font = "26px tahoma"; ctx.textAlign = "right";
+  const lines = [
+    `شناسه فاکتور: ${d.id}`,
+    `کالا / خدمت: ${d.title}`,
+    `مبلغ پرداختی: ${fmt(d.buyer_pay_amount)} تومان`,
+    `کد پیگیری شاپرک: ${d.pay_track_id || "-"}`,
+    `کارت پرداخت‌کننده: ${d.payer_card_mask || "-"}`,
+    `خریدار: ${d.buyer_name || "-"}`,
+    `فروشنده: ${d.seller_name || "-"}`,
+    `وضعیت: ${d.status === "done" ? "تکمیل و تسویه شده" : "در امانت ایپتا"}`
+  ];
+  lines.forEach((l,i)=>ctx.fillText(l, 640, 230 + i*70));
+  const a = document.createElement("a"); a.href = c.toDataURL("image/png"); a.download = `eipeta-receipt-${d.id}.png`; a.click();
+}
 
-        function openGateway(total) {
-            document.getElementById("gwAmount").innerText = total.toLocaleString("fa-IR") + " تومان";
-            document.getElementById("gwDealId").innerText = deal.id;
-            document.getElementById("gatewayModal").style.display = "flex";
-            let sec = 600;
-            clearInterval(gwInterval);
-            gwInterval = setInterval(() => {
-                sec--;
-                const m = String(Math.floor(sec / 60)).padStart(2, "0");
-                const s = String(sec % 60).padStart(2, "0");
-                document.getElementById("gwTimer").innerText = `${m}:${s}`;
-                if (sec <= 0) closeGateway();
-            }, 1000);
-        }
-
-        function closeGateway() {
-            clearInterval(gwInterval);
-            document.getElementById("gatewayModal").style.display = "none";
-        }
-
-        async function confirmSandboxPay() {
-            const btn = document.getElementById("gwPayBtn");
-            btn.disabled = true; btn.innerText = "در حال ثبت پرداخت...";
-            try {
-                const res = await fetch(`${API_BASE}/api/pay/request`, {
-                    method: "POST", headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        deal_id: deal.id,
-                        buyer_name: document.getElementById("bName").value.trim(),
-                        buyer_mobile: toEn(document.getElementById("bPhone").value).trim(),
-                        buyer_postal_code: toEn(document.getElementById("bPostal").value).trim(),
-                        buyer_address: document.getElementById("bAddr").value.trim(),
-                        discount_code: document.getElementById("bDisc").value.trim()
-                    })
-                });
-                const d = await res.json();
-                closeGateway();
-                if (!res.ok) return showToast("⚠️ " + (d.error || "خطا"));
-                showToast("✅ پرداخت امن با موفقیت انجام و مبلغ قفل شد.");
-                loadDeal();
-            } finally {
-                btn.disabled = false; btn.innerText = "پرداخت موفق (آزمایشی)";
-            }
-        }
-
-        async function release() {
-            const m = toEn(document.getElementById("verifyMobile").value).trim();
-            const res = await fetch(`${API_BASE}/api/deals/release`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ deal_id: deal.id, buyer_mobile: m }) });
-            const d = await res.json();
-            if (!res.ok) return showToast("⚠️ " + (d.error || "خطا"));
-            showToast("✅ تحویل تأیید و وجه آزاد شد."); loadDeal();
-        }
-
-        async function dispute() {
-            const m = toEn(document.getElementById("verifyMobile").value).trim();
-            const res = await fetch(`${API_BASE}/api/deals/dispute`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ deal_id: deal.id, buyer_mobile: m, reason: "مغایرت کالا با توافق" }) });
-            const d = await res.json();
-            if (!res.ok) return showToast("⚠️ " + (d.error || "خطا"));
-            showToast("⚠️ معامله به بخش داوری ارجاع شد."); loadDeal();
-        }
-
-        loadDeal();
-    </script>
+load();
+</script>
 </body>
 </html>
