@@ -81,7 +81,6 @@ async function load(){
 }
 
 function render({deal:d, seller_trust:st, milestones:ms, events:ev}){
-  // اگر لینک فروش ثابت باشد، خریدار با یک کلیک فاکتور اختصاصی خود را می‌سازد
   if(d.is_template){
     main.innerHTML = `
       <div class="card">
