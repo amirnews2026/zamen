@@ -4,146 +4,483 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
   <title>ایپتا | پرداخت امن امانی در ایتا</title>
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
   <script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
   <style>
-    :root{--bg:#f8fafc;--card:#ffffff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--pri:#ea580c;--ok:#059669;--err:#dc2626;--warn:#d97706}
-    body.dark{--bg:#0b1120;--card:#111827;--text:#f8fafc;--muted:#94a3b8;--border:#1f2937}
-    *{box-sizing:border-box;font-family:tahoma,system-ui,-apple-system,sans-serif}
-    body{margin:0;background:var(--bg);color:var(--text);padding-bottom:84px;transition:.2s}
-    .wrap{max-width:520px;margin:0 auto;padding:14px}
-    .hdr{display:flex;justify-content:space-between;align-items:center;padding:10px 0 14px}
-    .brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:18px;color:var(--pri)}
-    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:15px;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.03)}
-    input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:11px;background:var(--bg);color:var(--text);margin:6px 0 10px;font-size:14px}
-    .btn{width:100%;padding:12px;border:none;border-radius:12px;font-weight:700;cursor:pointer;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-    .btn-p{background:var(--pri);color:#fff}.btn-ok{background:var(--ok);color:#fff}.btn-g{background:var(--border);color:var(--text)}.btn-d{background:#fee2e2;color:#b91c1c}
-    .btn-sm{width:auto;padding:7px 11px;font-size:12px;border-radius:9px}
-    .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
-    .badge{padding:4px 9px;border-radius:99px;font-size:11px;font-weight:700}
-    .st-wait_pay{background:#fef3c7;color:#92400e}.st-locked{background:#dbeafe;color:#1e40af}.st-shipped{background:#e0e7ff;color:#3730a3}
-    .st-done{background:#d1fae5;color:#065f46}.st-dispute{background:#fee2e2;color:#991b1b}.st-refunded{background:#f3e8ff;color:#6b21a8}.st-expired{background:#e2e8f0;color:#475569}
-    .nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:8px 4px;z-index:40}
-    .nav button{background:none;border:none;color:var(--muted);font-size:11px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
-    .nav button.act{color:var(--pri)}
-    .hide{display:none!important}
-    .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:99}
-    .modal{background:var(--card);color:var(--text);border-radius:18px;padding:18px;width:100%;max-width:460px;max-height:85vh;overflow-y:auto}
-    .link-txt{color:var(--pri);text-decoration:underline;cursor:pointer;font-weight:700}
-    .muted{color:var(--muted);font-size:12px}
-    .toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 18px;border-radius:12px;font-size:13px;z-index:200;display:none}
-    @media print{.no-print{display:none!important}body{background:#fff;color:#000}}
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --pri: #f97316;
+      --pri-dark: #ea580c;
+      --pri-soft: #fff7ed;
+      --ok: #10b981;
+      --ok-dark: #059669;
+      --err: #ef4444;
+      --err-soft: #fef2f2;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      --nav-bg: rgba(255, 255, 255, 0.88);
+    }
+    body.dark {
+      --bg: #020617;
+      --card: #0f172a;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --pri-soft: rgba(249, 115, 22, 0.14);
+      --err-soft: rgba(239, 68, 68, 0.15);
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+      --nav-bg: rgba(15, 23, 42, 0.88);
+    }
+    * {
+      box-sizing: border-box;
+      font-family: 'Vazirmatn', tahoma, system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 92px;
+      transition: background 0.25s, color 0.25s;
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 2px 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 20px;
+      color: var(--text);
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 20px;
+      box-shadow: 0 6px 14px rgba(234, 88, 12, 0.3);
+    }
+    .brand small {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: -3px;
+    }
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      transition: 0.2s;
+    }
+    .icon-btn:active { transform: scale(0.94); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .hero-card {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      border: none;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(249,115,22,0.35) 0%, transparent 70%);
+      top: -40px;
+      left: -30px;
+    }
+    .seg {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg);
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+    .seg button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 9px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .seg button.act {
+      background: var(--card);
+      color: var(--pri-dark);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    label.lbl {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      background: var(--bg);
+      color: var(--text);
+      margin: 5px 0 10px;
+      font-size: 14px;
+      outline: none;
+      transition: 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--pri);
+      background: var(--card);
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.12);
+    }
+    .btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: 0.18s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-p {
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.28);
+    }
+    .btn-ok {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.25);
+    }
+    .btn-g {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-d {
+      background: var(--err-soft);
+      color: var(--err);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+    }
+    .btn-sm {
+      width: auto;
+      padding: 8px 12px;
+      font-size: 12px;
+      border-radius: 10px;
+      font-weight: 700;
+    }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .between { justify-content: space-between; }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .st-wait_pay { background: #fef3c7; color: #b45309; }
+    .st-locked { background: #dbeafe; color: #1d4ed8; }
+    .st-shipped { background: #e0e7ff; color: #4338ca; }
+    .st-done { background: #d1fae5; color: #047857; }
+    .st-dispute { background: #fee2e2; color: #b91c1c; }
+    .st-refunded { background: #f3e8ff; color: #7e22ce; }
+    .st-expired { background: #e2e8f0; color: #475569; }
+    .nav {
+      position: fixed;
+      bottom: 12px;
+      left: 14px;
+      right: 14px;
+      max-width: 452px;
+      margin: 0 auto;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+      z-index: 40;
+    }
+    .nav button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 2px;
+      border-radius: 12px;
+      transition: 0.2s;
+    }
+    .nav button span.ic { font-size: 18px; }
+    .nav button.act {
+      color: var(--pri-dark);
+      background: var(--pri-soft);
+    }
+    .hide { display: none !important; }
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.65);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 99;
+    }
+    .modal {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      width: 100%;
+      max-width: 440px;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35);
+    }
+    .link-txt { color: var(--pri-dark); text-decoration: underline; cursor: pointer; font-weight: 700; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .err-box {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.65);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 300;
+    }
+    .err-card {
+      background: var(--card);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      width: 100%;
+      max-width: 390px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    .err-msg {
+      background: var(--bg);
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin: 12px 0 16px;
+      word-break: break-word;
+      direction: auto;
+      border: 1px solid var(--border);
+    }
+    .deal-price {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--pri-dark);
+    }
+    @media print { .no-print { display: none !important; } body { background: #fff; color: #000; } }
   </style>
 </head>
 <body>
-<div id="toast" class="toast"></div>
+
 <div class="wrap">
   <div class="hdr no-print">
-    <div class="brand">🛡️ ایپتا <span class="muted" style="font-weight:400">| پرداخت امن</span></div>
+    <div class="brand">
+      <div class="brand-icon">🛡️</div>
+      <div>
+        ایپتا
+        <small>پلتفرم پرداخت امن امانی در ایتا</small>
+      </div>
+    </div>
     <div class="row">
-      <button class="btn btn-g btn-sm" onclick="toggleTheme()" title="حالت شب">🌓</button>
+      <button class="icon-btn" onclick="toggleTheme()" title="حالت شب/روز">🌓</button>
       <button id="logoutBtn" class="btn btn-d btn-sm hide" onclick="logout()">خروج</button>
     </div>
   </div>
 
+  <!-- احراز هویت -->
   <div id="authBox" class="card">
-    <div class="row" style="margin-bottom:12px">
-      <button id="tLog" class="btn btn-p btn-sm" onclick="setAuthTab('login')">ورود</button>
-      <button id="tReg" class="btn btn-g btn-sm" onclick="setAuthTab('register')">ثبت‌نام فروشنده</button>
-      <button id="tFgt" class="btn btn-g btn-sm" onclick="setAuthTab('forgot')">فراموشی رمز</button>
+    <div style="text-align:center;margin-bottom:14px">
+      <h2 style="margin:0;font-size:19px">خوش آمدید به ایپتا</h2>
+      <p class="muted" style="margin:4px 0 0">معاملات کانال و فروشگاه خود را ۱۰۰٪ امن و رسمی کنید</p>
+    </div>
+
+    <div class="seg">
+      <button id="tLog" class="act" onclick="setAuthTab('login')">ورود</button>
+      <button id="tReg" onclick="setAuthTab('register')">ثبت‌نام</button>
+      <button id="tFgt" onclick="setAuthTab('forgot')">فراموشی رمز</button>
     </div>
 
     <div id="fLogin">
-      <input id="lMob" placeholder="شماره موبایل (09xxxxxxxxx)" inputmode="numeric" />
-      <input id="lPw" type="password" placeholder="رمز عبور" />
-      <button class="btn btn-p" onclick="doLogin()">ورود به پنل فروشنده</button>
+      <label class="lbl">شماره موبایل</label>
+      <input id="lMob" placeholder="09xxxxxxxxx" inputmode="numeric" dir="ltr" />
+      <label class="lbl">رمز عبور</label>
+      <input id="lPw" type="password" placeholder="رمز عبور حساب کاربری" />
+      <button class="btn btn-p" style="margin-top:8px" onclick="doLogin()">ورود به پنل فروشنده</button>
     </div>
 
     <div id="fReg" class="hide">
-      <input id="rName" placeholder="نام و نام خانوادگی (مطابق کارت ملی)" />
-      <input id="rNat" placeholder="کد ملی ۱۰ رقمی" inputmode="numeric" maxlength="10" />
-      <input id="rMob" placeholder="شماره موبایل (09xxxxxxxxx)" inputmode="numeric" maxlength="11" />
-      <input id="rPw" type="password" placeholder="رمز عبور (حداقل ۶ کاراکتر)" />
-      <label class="row" style="font-size:12px;margin:8px 0">
-        <input id="rTerms" type="checkbox" style="width:auto;margin:0" />
-        <span><span class="link-txt" onclick="openTerms()">قوانین و مقررات ایپتا</span> را خوانده‌ام و می‌پذیرم.</span>
+      <label class="lbl">نام و نام خانوادگی (مطابق کارت ملی)</label>
+      <input id="rName" placeholder="مثلاً: علی محمدی" />
+      <label class="lbl">کد ملی (۱۰ رقمی)</label>
+      <input id="rNat" placeholder="مثلاً: 0012345678" inputmode="numeric" maxlength="10" dir="ltr" />
+      <label class="lbl">شماره موبایل</label>
+      <input id="rMob" placeholder="09xxxxxxxxx" inputmode="numeric" maxlength="11" dir="ltr" />
+      <label class="lbl">رمز عبور (حداقل ۶ کاراکتر)</label>
+      <input id="rPw" type="password" placeholder="یک رمز امن انتخاب کنید" />
+      <label class="row" style="font-size:12px;margin:8px 0 12px;cursor:pointer">
+        <input id="rTerms" type="checkbox" style="width:18px;height:18px;margin:0;accent-color:var(--pri)" />
+        <span><span class="link-txt" onclick="openTerms()">قوانین و مقررات ایپتا</span> را مطالعه کرده و می‌پذیرم.</span>
       </label>
-      <button class="btn btn-ok" onclick="doRegister()">ثبت‌نام و شروع کار</button>
+      <button class="btn btn-ok" onclick="doRegister()">ساخت حساب و شروع کار</button>
     </div>
 
     <div id="fForgot" class="hide">
-      <input id="fMob" placeholder="شماره موبایل ثبت‌شده" inputmode="numeric" maxlength="11" />
+      <label class="lbl">شماره موبایل ثبت‌شده</label>
+      <input id="fMob" placeholder="09xxxxxxxxx" inputmode="numeric" maxlength="11" dir="ltr" />
       <button class="btn btn-p" onclick="reqReset()">ارسال کد بازیابی</button>
-      <div id="fStep2" class="hide" style="margin-top:12px">
-        <input id="fCode" placeholder="کد ۶ رقمی دریافت‌شده" inputmode="numeric" />
-        <input id="fNewPw" type="password" placeholder="رمز عبور جدید (حداقل ۶ کاراکتر)" />
-        <button class="btn btn-ok" onclick="doReset()">تغییر رمز عبور</button>
+      <div id="fStep2" class="hide" style="margin-top:14px">
+        <label class="lbl">کد تأیید ۶ رقمی</label>
+        <input id="fCode" placeholder="------" inputmode="numeric" dir="ltr" />
+        <label class="lbl">رمز عبور جدید</label>
+        <input id="fNewPw" type="password" placeholder="حداقل ۶ کاراکتر" />
+        <button class="btn btn-ok" onclick="doReset()">ثبت رمز عبور جدید</button>
       </div>
     </div>
   </div>
 
+  <!-- پنل اصلی -->
   <div id="appBox" class="hide">
     <div id="tab-deals">
-      <div class="card row between">
-        <div>
-          <div id="uName" style="font-weight:700"></div>
-          <div id="uBadge" class="muted"></div>
-        </div>
-        <div style="text-align:left">
-          <div class="muted">موجودی کیف پول</div>
-          <div id="uWallet" style="font-weight:900;color:var(--ok)">۰ تومان</div>
+      <div class="card hero-card">
+        <div class="row between" style="position:relative;z-index:2">
+          <div>
+            <div style="font-size:12px;color:#cbd5e1">خوش آمدید،</div>
+            <div id="uName" style="font-size:18px;font-weight:900;margin-top:2px"></div>
+            <div id="uBadge" style="font-size:11px;color:#fdba74;margin-top:4px"></div>
+          </div>
+          <div style="text-align:left">
+            <div style="font-size:11px;color:#cbd5e1">موجودی قابل برداشت</div>
+            <div id="uWallet" style="font-size:18px;font-weight:900;color:#34d399;margin-top:2px">۰ تومان</div>
+          </div>
         </div>
       </div>
-      <div id="dealsList"><div class="card muted">در حال دریافت فاکتورها...</div></div>
+      <div id="dealsList"><div class="card muted" style="text-align:center">در حال دریافت لیست فاکتورها...</div></div>
     </div>
 
     <div id="tab-new" class="hide">
       <div class="card">
-        <h3 style="margin:0 0 10px">صدور فاکتور پرداخت امن</h3>
-        <input id="dTitle" placeholder="عنوان کالا یا خدمت" />
-        <textarea id="dDesc" rows="2" placeholder="توضیحات، شرایط سلامت و زمان ارسال..."></textarea>
-        <input id="dPrice" type="number" placeholder="مبلغ پایه (تومان)" />
-        <label class="muted">پرداخت‌کننده کارمزد امانت‌داری (۱٪):</label>
+        <h3 style="margin:0 0 10px;font-size:17px">صدور فاکتور پرداخت امن</h3>
+        <label class="lbl">عنوان کالا یا خدمت</label>
+        <input id="dTitle" placeholder="مثلاً: مبل راحتی ۷ نفره یا طراحی لوگو" />
+        <label class="lbl">توضیحات و شرایط تحویل</label>
+        <textarea id="dDesc" rows="2" placeholder="مشخصات دقیق، ضمانت سلامت و زمان ارسال..."></textarea>
+        <label class="lbl">مبلغ پایه (تومان)</label>
+        <input id="dPrice" type="number" placeholder="مثلاً: 2500000" />
+        <label class="lbl">پرداخت‌کننده کارمزد امانت‌داری (۱٪)</label>
         <select id="dFee">
           <option value="buyer">بر عهده خریدار</option>
           <option value="seller">بر عهده فروشنده (کسر از مبلغ)</option>
           <option value="split">مناصفه (۵۰٪ خریدار / ۵۰٪ فروشنده)</option>
         </select>
-        <label class="muted">روش تحویل:</label>
+        <label class="lbl">روش تحویل</label>
         <select id="dDeliv">
-          <option value="post">ارسال پستی / پیک (با کد رهگیری و مهلت ۴۸ ساعته)</option>
+          <option value="post">ارسال پستی / پیک (کد رهگیری و مهلت ۴۸ ساعته)</option>
           <option value="in_person">تحویل حضوری (آزادسازی آنی با کد OTP خریدار)</option>
-          <option value="service">خدمات / پروژه (قابل تعریف پرداخت مرحله‌ای)</option>
+          <option value="service">خدمات / پروژه (پرداخت مرحله‌ای)</option>
         </select>
-        <label class="muted">شماره شبای تسویه:</label>
+        <label class="lbl">شماره شبای تسویه</label>
         <select id="dShaba"></select>
-        <label class="muted">تصاویر کالا (حداکثر ۳ عکس):</label>
+        <label class="lbl">تصاویر کالا (حداکثر ۳ عکس)</label>
         <input id="dImgs" type="file" accept="image/*" multiple />
-        <label class="row" style="font-size:12px;margin:6px 0">
-          <input id="dTpl" type="checkbox" style="width:auto;margin:0" />
-          <span>ساخت به‌عنوان <b>لینک فروش ثابت</b> (قابل استفاده برای چند خریدار در کانال ایتا)</span>
+        <label class="row" style="font-size:12px;margin:8px 0;cursor:pointer">
+          <input id="dTpl" type="checkbox" style="width:18px;height:18px;margin:0;accent-color:var(--pri)" />
+          <span>ساخت به‌عنوان <b>لینک فروش ثابت</b> (قابل استفاده برای چند خریدار)</span>
         </label>
         <div id="msBox" style="margin-top:8px">
           <button type="button" class="btn btn-g btn-sm" onclick="addMsRow()">+ افزودن فاز پرداخت مرحله‌ای</button>
           <div id="msRows"></div>
         </div>
-        <button id="btnCreateDeal" class="btn btn-p" style="margin-top:12px" onclick="createDeal()">صدور فاکتور و دریافت لینک ایتا</button>
+        <button id="btnCreateDeal" class="btn btn-p" style="margin-top:14px" onclick="createDeal()">صدور فاکتور و دریافت لینک ایتا</button>
       </div>
     </div>
 
     <div id="tab-wallet" class="hide">
-      <div class="card">
-        <h3 style="margin:0 0 8px">تسویه کیف پول (پایا)</h3>
-        <div class="muted">موجودی قابل برداشت: <b id="wBal" style="color:var(--ok)">۰</b> تومان</div>
-        <select id="wShaba"></select>
-        <input id="wAmt" type="number" placeholder="مبلغ برداشت (تومان)" />
-        <button class="btn btn-ok" onclick="doWithdraw()">ثبت درخواست تسویه شبا</button>
+      <div class="card hero-card">
+        <div style="font-size:12px;color:#cbd5e1">موجودی کیف پول ایپتا</div>
+        <div style="font-size:24px;font-weight:900;color:#34d399;margin:4px 0"><span id="wBal">۰</span> <small style="font-size:13px;color:#e2e8f0">تومان</small></div>
+        <div style="font-size:11px;color:#94a3b8">تسویه حساب‌ها از طریق چرخه پایا بانکی انجام می‌شود.</div>
       </div>
       <div class="card">
-        <h4 style="margin:0 0 8px">افزودن شماره شبا</h4>
+        <h4 style="margin:0 0 8px">درخواست تسویه پایا</h4>
+        <label class="lbl">انتخاب حساب شبا</label>
+        <select id="wShaba"></select>
+        <label class="lbl">مبلغ برداشت (تومان)</label>
+        <input id="wAmt" type="number" placeholder="حداقل ۱۰,۰۰۰ تومان" />
+        <button class="btn btn-ok" onclick="doWithdraw()">ثبت درخواست تسویه</button>
+      </div>
+      <div class="card">
+        <h4 style="margin:0 0 8px">مدیریت شماره شباها</h4>
         <input id="sIban" placeholder="IRxxxxxxxxxxxxxxxxxxxxxxxx" dir="ltr" />
         <input id="sBank" placeholder="نام بانک (مثلاً ملت، ملی، سامان)" />
-        <button class="btn btn-p btn-sm" onclick="addShaba()">ذخیره شبا</button>
-        <div id="shabaList" style="margin-top:10px"></div>
+        <button class="btn btn-p btn-sm" onclick="addShaba()">+ ذخیره شماره شبا</button>
+        <div id="shabaList" style="margin-top:12px"></div>
       </div>
       <div class="card">
         <h4 style="margin:0 0 8px">تاریخچه تسویه‌ها</h4>
@@ -153,42 +490,56 @@
 
     <div id="tab-acc" class="hide">
       <div class="card">
-        <h3 style="margin:0 0 8px">حسابداری و صورتحساب الکترونیکی</h3>
-        <p class="muted">فایل اکسل استاندارد (سازگار با هلو، سپیدار، محک) را دانلود کنید یا نرم‌افزار خود را با API متصل نمایید.</p>
+        <h3 style="margin:0 0 6px;font-size:16px">حسابداری و صورتحساب الکترونیکی</h3>
+        <p class="muted" style="margin-top:0">خروجی اکسل استاندارد (سازگار با هلو، سپیدار و محک) یا اتصال مستقیم از طریق API.</p>
         <button class="btn btn-ok" onclick="exportCsv()">📥 دانلود اکسل فاکتورهای تسویه‌شده (CSV)</button>
-        <hr style="border:none;border-top:1px solid var(--border);margin:14px 0" />
-        <label class="muted">کلید اتصال مستقیم (API Key):</label>
+        <hr style="border:none;border-top:1px solid var(--border);margin:16px 0" />
+        <label class="lbl">کلید اتصال مستقیم (API Key)</label>
         <input id="accKey" readonly dir="ltr" placeholder="هنوز تولید نشده" />
         <button class="btn btn-g btn-sm" onclick="genApiKey()">تولید / نوسازی کلید API</button>
-        <div style="margin-top:12px">
-          <label class="muted">شناسه اقتصادی / کد مالیاتی (برای صورتحساب الکترونیکی):</label>
-          <input id="accTax" placeholder="کد اقتصادی یا کد ملی" />
-          <label class="muted">آدرس Webhook (اعلان خودکار به سایت/حسابداری):</label>
-          <input id="accHook" dir="ltr" placeholder="https://example.com/eipeta-webhook" />
-          <button class="btn btn-p btn-sm" onclick="saveAccSettings()">ذخیره تنظیمات حسابداری</button>
-        </div>
+        <label class="lbl" style="margin-top:14px">شناسه اقتصادی / کد مالیاتی</label>
+        <input id="accTax" placeholder="کد اقتصادی یا کد ملی" />
+        <label class="lbl">آدرس Webhook</label>
+        <input id="accHook" dir="ltr" placeholder="https://example.com/eipeta-webhook" />
+        <button class="btn btn-p btn-sm" style="margin-top:4px" onclick="saveAccSettings()">ذخیره تنظیمات حسابداری</button>
       </div>
     </div>
   </div>
 </div>
 
+<!-- نوار ناوبری پایین -->
 <div id="botNav" class="nav hide no-print">
-  <button class="act" onclick="switchTab('deals',this)">📋<span>فاکتورها</span></button>
-  <button onclick="switchTab('new',this)">➕<span>صدور جدید</span></button>
-  <button onclick="switchTab('wallet',this)">💳<span>کیف پول</span></button>
-  <button onclick="switchTab('acc',this)">📊<span>حسابداری</span></button>
+  <button class="act" onclick="switchTab('deals',this)"><span class="ic">📋</span><span>فاکتورها</span></button>
+  <button onclick="switchTab('new',this)"><span class="ic">➕</span><span>صدور جدید</span></button>
+  <button onclick="switchTab('wallet',this)"><span class="ic">💳</span><span>کیف پول</span></button>
+  <button onclick="switchTab('acc',this)"><span class="ic">📊</span><span>حسابداری</span></button>
 </div>
 
+<!-- مودال عمومی -->
 <div id="modalBg" class="modal-bg hide no-print" onclick="if(event.target===this)closeModal()">
   <div id="modalBody" class="modal"></div>
+</div>
+
+<!-- کادر اعلان ماندگار (تا وقتی کاربر دکمه را نزند بسته نمی‌شود) -->
+<div id="errBox" class="err-box hide no-print" onclick="if(event.target===this)closeToast()">
+  <div class="err-card">
+    <div id="errTitle" style="font-size:16px;font-weight:900">📢 پیام سیستم</div>
+    <div id="errMsg" class="err-msg"></div>
+    <button class="btn btn-p" onclick="closeToast()">متوجه شدم</button>
+  </div>
 </div>
 
 <script>
 const API_URL = "https://white-poetry-582ceipeta-ap.a09552492.workers.dev";
 const EITAA_APP = "https://eitaa.com/eipeitaa_app";
 const stMap = {
-  wait_pay:"در انتظار پرداخت", locked:"امانی (پرداخت شده)", shipped:"ارسال شده",
-  done:"تسویه شده ✅", dispute:"در حال داوری ⚠️", refunded:"عودت به خریدار ↩️", expired:"منقضی شده"
+  wait_pay: "در انتظار پرداخت",
+  locked: "امانی (پرداخت شده)",
+  shipped: "ارسال شده",
+  done: "تسویه شده ✅",
+  dispute: "در حال داوری ⚠️",
+  refunded: "عودت به خریدار ↩️",
+  expired: "منقضی شده"
 };
 
 let TOKEN = localStorage.getItem("ep_token") || "";
@@ -211,80 +562,94 @@ let ME = null, SHABAS = [], DEALS = [];
 })();
 
 if (localStorage.getItem("ep_dark") === "1") document.body.classList.add("dark");
-function toggleTheme(){
+function toggleTheme() {
   document.body.classList.toggle("dark");
   localStorage.setItem("ep_dark", document.body.classList.contains("dark") ? "1" : "0");
 }
-function toast(msg){ const t=document.getElementById("toast"); t.textContent=msg; t.style.display="block"; setTimeout(()=>t.style.display="none",3200); }
-function esc(s){ return String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
-function fmt(n){ return Number(n||0).toLocaleString("fa-IR"); }
-function openModal(html){ document.getElementById("modalBody").innerHTML=html; document.getElementById("modalBg").classList.remove("hide"); }
-function closeModal(){ document.getElementById("modalBg").classList.add("hide"); }
 
-function openTerms(){
+function toast(msg, title = "📢 پیام سیستم") {
+  document.getElementById("errTitle").textContent = title;
+  document.getElementById("errMsg").textContent = msg;
+  document.getElementById("errBox").classList.remove("hide");
+}
+function closeToast() {
+  document.getElementById("errBox").classList.add("hide");
+}
+
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[m]));
+}
+function fmt(n) { return Number(n || 0).toLocaleString("fa-IR"); }
+function openModal(html) { document.getElementById("modalBody").innerHTML = html; document.getElementById("modalBg").classList.remove("hide"); }
+function closeModal() { document.getElementById("modalBg").classList.add("hide"); }
+
+function openTerms() {
   openModal(`
     <h3 style="margin-top:0">📜 قوانین و مقررات پرداخت امن ایپتا</h3>
     <div style="font-size:13px;line-height:1.9">
-      <p><b>۱. نقش امانت‌داری:</b> ایپتا به‌عنوان واسط امن مالی، وجه خریدار را تا زمان تحویل کالا/خدمت نزد خود به امانت نگه می‌دارد.</p>
-      <p><b>۲. مهلت ۴۸ ساعته بررسی:</b> پس از ثبت کد رهگیری توسط فروشنده، خریدار ۴۸ ساعت فرصت بررسی دارد؛ در صورت عدم ثبت مغایرت، وجه به‌صورت خودکار آزاد می‌شود.</p>
-      <p><b>۳. شرایط داوری و مستندات:</b> در صورت ثبت مغایرت، خریدار موظف به ذکر علت دقیق و ارائه مستندات است. رأی داور بر اساس شواهد طرفین صادر می‌شود.</p>
-      <p><b>۴. پیشگیری از کلاهبرداری:</b> در صورت عودت وجه، مبلغ صرفاً به همان شماره کارت یا شبای هم‌نام با پرداخت‌کننده بازگشت داده می‌شود.</p>
-      <p><b>۵. کارمزد و تسویه:</b> کارمزد خدمات امانی ۱٪ (حداقل ۵ هزار و حداکثر ۲۵۰ هزار تومان) بوده و تسویه کیف پول از طریق سامانه پایا انجام می‌گیرد.</p>
+      <p><b>۱. نقش امانت‌داری:</b> ایپتا وجه خریدار را تا زمان تحویل کالا/خدمت نزد خود به امانت نگه می‌دارد.</p>
+      <p><b>۲. مهلت ۴۸ ساعته بررسی:</b> پس از ثبت کد رهگیری توسط فروشنده، خریدار ۴۸ ساعت فرصت بررسی دارد.</p>
+      <p><b>۳. داوری و مستندات:</b> در صورت مغایرت، خریدار علت دقیق و مستندات را ثبت می‌کند و رأی بر اساس شواهد صادر می‌شود.</p>
+      <p><b>۴. کارمزد و تسویه:</b> کارمزد ۱٪ (حداقل ۵ هزار و حداکثر ۲۵۰ هزار تومان) و تسویه از طریق پایا انجام می‌شود.</p>
     </div>
     <button class="btn btn-p" onclick="closeModal()">متوجه شدم</button>
   `);
 }
 
-async function api(path, opt={}){
+async function api(path, opt = {}) {
   try {
-    const h = { "Content-Type":"application/json", ...(opt.headers||{}) };
+    const h = { "Content-Type": "application/json", ...(opt.headers || {}) };
     if (TOKEN) h.Authorization = "Bearer " + TOKEN;
     const res = await fetch(API_URL + path, { ...opt, headers: h });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || "خطا در ارتباط با سرور");
     return data;
   } catch (e) {
-    toast(e.message || "خطا در اتصال به اینترنت");
+    toast(e.message || "خطا در اتصال به اینترنت", "⚠️ خطا");
     throw e;
   }
 }
 
-function setAuthTab(t){
-  ["fLogin","fReg","fForgot"].forEach(id=>document.getElementById(id).classList.add("hide"));
-  ["tLog","tReg","tFgt"].forEach(id=>{const el=document.getElementById(id);el.classList.remove("btn-p");el.classList.add("btn-g");});
-  if(t==="login"){document.getElementById("fLogin").classList.remove("hide");document.getElementById("tLog").className="btn btn-p btn-sm";}
-  if(t==="register"){document.getElementById("fReg").classList.remove("hide");document.getElementById("tReg").className="btn btn-p btn-sm";}
-  if(t==="forgot"){document.getElementById("fForgot").classList.remove("hide");document.getElementById("tFgt").className="btn btn-p btn-sm";}
+function setAuthTab(t) {
+  ["fLogin", "fReg", "fForgot"].forEach(id => document.getElementById(id).classList.add("hide"));
+  ["tLog", "tReg", "tFgt"].forEach(id => document.getElementById(id).classList.remove("act"));
+  if (t === "login") { document.getElementById("fLogin").classList.remove("hide"); document.getElementById("tLog").classList.add("act"); }
+  if (t === "register") { document.getElementById("fReg").classList.remove("hide"); document.getElementById("tReg").classList.add("act"); }
+  if (t === "forgot") { document.getElementById("fForgot").classList.remove("hide"); document.getElementById("tFgt").classList.add("act"); }
 }
 
-async function doLogin(){
-  const d = await api("/api/auth/login",{method:"POST",body:JSON.stringify({mobile:lMob.value.trim(),password:lPw.value})});
+async function doLogin() {
+  const d = await api("/api/auth/login", { method: "POST", body: JSON.stringify({ mobile: lMob.value.trim(), password: lPw.value }) });
   TOKEN = d.token; localStorage.setItem("ep_token", TOKEN); initApp();
 }
-async function doRegister(){
-  if(!rTerms.checked) return toast("ابتدا قوانین و مقررات را مطالعه و تأیید کنید.");
-  const d = await api("/api/auth/register",{method:"POST",body:JSON.stringify({full_name:rName.value,national_code:rNat.value,mobile:rMob.value,password:rPw.value})});
+async function doRegister() {
+  if (!rTerms.checked) return toast("ابتدا قوانین و مقررات را مطالعه و تأیید کنید.", "توجه");
+  const d = await api("/api/auth/register", { method: "POST", body: JSON.stringify({ full_name: rName.value, national_code: rNat.value, mobile: rMob.value, password: rPw.value }) });
   TOKEN = d.token; localStorage.setItem("ep_token", TOKEN); initApp();
 }
-async function reqReset(){
-  const d = await api("/api/auth/forgot-password",{method:"POST",body:JSON.stringify({mobile:fMob.value.trim()})});
+async function reqReset() {
+  const d = await api("/api/auth/forgot-password", { method: "POST", body: JSON.stringify({ mobile: fMob.value.trim() }) });
   fStep2.classList.remove("hide");
-  toast(d.sandbox_code ? `کد آزمایشی شما: ${d.sandbox_code}` : d.message);
+  toast(d.sandbox_code ? `کد آزمایشی بازیابی شما: ${d.sandbox_code}` : d.message, "✅ موفق");
 }
-async function doReset(){
-  await api("/api/auth/reset-password",{method:"POST",body:JSON.stringify({mobile:fMob.value.trim(),code:fCode.value,new_password:fNewPw.value})});
-  toast("رمز عبور تغییر کرد. اکنون وارد شوید."); setAuthTab("login");
+async function doReset() {
+  await api("/api/auth/reset-password", { method: "POST", body: JSON.stringify({ mobile: fMob.value.trim(), code: fCode.value, new_password: fNewPw.value }) });
+  toast("رمز عبور با موفقیت تغییر کرد. اکنون وارد شوید.", "✅ موفق");
+  setAuthTab("login");
 }
-function logout(){ localStorage.removeItem("ep_token"); location.reload(); }
+function logout() { localStorage.removeItem("ep_token"); location.reload(); }
 
-async function initApp(){
-  if(!TOKEN) return;
+async function initApp() {
+  if (!TOKEN) return;
   try {
     const d = await api("/api/me");
     ME = d.user; SHABAS = d.shabas;
-    authBox.classList.add("hide"); appBox.classList.remove("hide"); botNav.classList.remove("hide"); logoutBtn.classList.remove("hide");
+    authBox.classList.add("hide");
+    appBox.classList.remove("hide");
+    botNav.classList.remove("hide");
+    logoutBtn.classList.remove("hide");
     uName.textContent = ME.full_name;
-    uBadge.textContent = `سطح احراز ${ME.kyc_level} | معاملات موفق: ${fmt(d.stats?.done_cnt||0)}`;
+    uBadge.textContent = `سطح احراز ${ME.kyc_level} • معاملات موفق: ${fmt(d.stats?.done_cnt || 0)}`;
     uWallet.textContent = fmt(ME.wallet_balance) + " تومان";
     wBal.textContent = fmt(ME.wallet_balance);
     accKey.value = ME.api_key || ""; accTax.value = ME.tax_id || ""; accHook.value = ME.webhook_url || "";
@@ -292,184 +657,197 @@ async function initApp(){
   } catch { logout(); }
 }
 
-function renderShabas(){
-  const opts = SHABAS.map(s=>`<option value="${s.id}">${esc(s.bank_name)} - ${s.iban.slice(-8)}</option>`).join("") || `<option value="">ابتدا شبا اضافه کنید</option>`;
+function renderShabas() {
+  const opts = SHABAS.map(s => `<option value="${s.id}">${esc(s.bank_name)} - ${s.iban.slice(-8)}</option>`).join("") || `<option value="">ابتدا شبا اضافه کنید</option>`;
   dShaba.innerHTML = opts; wShaba.innerHTML = opts;
-  shabaList.innerHTML = SHABAS.map(s=>`
-    <div class="row between" style="padding:8px 0;border-bottom:1px solid var(--border);font-size:12px">
+  shabaList.innerHTML = SHABAS.map(s => `
+    <div class="row between" style="padding:10px 0;border-bottom:1px solid var(--border);font-size:12px">
       <div><b>${esc(s.bank_name)}</b><div dir="ltr" class="muted">${esc(s.iban)}</div></div>
       <button class="btn btn-d btn-sm" onclick="delShaba('${s.id}')">حذف</button>
-    </div>`).join("") || `<div class="muted">شبایی ثبت نشده است.</div>`;
+    </div>`).join("") || `<div class="muted">هنوز شماره شبایی ثبت نشده است.</div>`;
 }
 
-async function loadDeals(){
+async function loadDeals() {
   const d = await api("/api/deals");
   DEALS = d.deals;
   dealsList.innerHTML = DEALS.map(x => {
-    const canDel = ["done","refunded","expired"].includes(x.status) || x.is_template;
+    const canDel = ["done", "refunded", "expired"].includes(x.status) || x.is_template;
     return `
     <div class="card">
-      <div class="row between">
-        <b>${esc(x.title)} ${x.is_template?'<span class="badge" style="background:#fef3c7;color:#b45309">لینک ثابت</span>':''}</b>
-        <span class="badge st-${x.status}">${stMap[x.status]||x.status}</span>
+      <div class="row between" style="align-items:flex-start">
+        <div>
+          <b style="font-size:15px">${esc(x.title)}</b>
+          ${x.is_template ? '<span class="badge" style="background:#fef3c7;color:#b45309;margin-right:4px">لینک ثابت</span>' : ''}
+          <div class="muted" style="margin-top:2px">شناسه فاکتور: <b>${x.id}</b></div>
+        </div>
+        <span class="badge st-${x.status}">${stMap[x.status] || x.status}</span>
       </div>
-      <div class="muted" style="margin:6px 0">شناسه: <b>${x.id}</b> | مبلغ پایه: ${fmt(x.price)} ت | قابل پرداخت: ${fmt(x.buyer_pay_amount)} ت</div>
-      ${x.buyer_name?`<div class="muted">خریدار: ${esc(x.buyer_name)} (${esc(x.buyer_mobile)})</div>`:""}
-      <div class="row" style="margin-top:10px">
+      <div class="row between" style="margin:10px 0;padding:10px;background:var(--bg);border-radius:12px">
+        <span class="muted">مبلغ قابل پرداخت:</span>
+        <span class="deal-price">${fmt(x.buyer_pay_amount)} تومان</span>
+      </div>
+      ${x.buyer_name ? `<div class="muted" style="margin-bottom:8px">👤 خریدار: ${esc(x.buyer_name)} (${esc(x.buyer_mobile)})</div>` : ""}
+      <div class="row">
         <button class="btn btn-p btn-sm" onclick="shareDeal('${x.id}')">📤 اشتراک لینک ایتا</button>
-        ${x.status==="wait_pay" && !x.is_template ? `<button class="btn btn-g btn-sm" onclick="openEdit('${x.id}')">✏️ ویرایش</button>`:""}
-        ${x.status==="locked" && x.delivery_type!=="in_person" ? `<button class="btn btn-ok btn-sm" onclick="openShip('${x.id}')">📦 ثبت ارسال</button>`:""}
-        ${x.status==="locked" && x.delivery_type==="in_person" ? `<button class="btn btn-ok btn-sm" onclick="openOtp('${x.id}')">🔑 تأیید کد تحویل حضوری</button>`:""}
-        ${x.status==="done" ? `<button class="btn btn-g btn-sm" onclick="openEInvoice('${x.id}')">🧾 صورتحساب</button>`:""}
-        ${canDel ? `<button class="btn btn-d btn-sm" onclick="delDeal('${x.id}')">🗑️ حذف</button>`:""}
+        ${x.status === "wait_pay" && !x.is_template ? `<button class="btn btn-g btn-sm" onclick="openEdit('${x.id}')">✏️ ویرایش</button>` : ""}
+        ${x.status === "locked" && x.delivery_type !== "in_person" ? `<button class="btn btn-ok btn-sm" onclick="openShip('${x.id}')">📦 ثبت ارسال</button>` : ""}
+        ${x.status === "locked" && x.delivery_type === "in_person" ? `<button class="btn btn-ok btn-sm" onclick="openOtp('${x.id}')">🔑 تأیید تحویل حضوری</button>` : ""}
+        ${x.status === "done" ? `<button class="btn btn-g btn-sm" onclick="openEInvoice('${x.id}')">🧾 صورتحساب</button>` : ""}
+        ${canDel ? `<button class="btn btn-d btn-sm" onclick="delDeal('${x.id}')">🗑️ حذف</button>` : ""}
       </div>
     </div>`;
-  }).join("") || `<div class="card muted">هنوز فاکتوری صادر نکرده‌اید.</div>`;
+  }).join("") || `<div class="card muted" style="text-align:center;padding:30px">هنوز فاکتوری صادر نکرده‌اید.<br/>از دکمه «صدور جدید» اولین فاکتور امن خود را بسازید.</div>`;
 }
 
-function shareDeal(id){
-  const x = DEALS.find(i=>i.id===id); if(!x) return;
+function shareDeal(id) {
+  const x = DEALS.find(i => i.id === id); if (!x) return;
   const link = `${EITAA_APP}?startapp=${x.id}`;
   const msg = `🛡️ فاکتور پرداخت امن «ایپتا»\n\n📦 کالا/خدمت: ${x.title}\n💰 مبلغ قابل پرداخت: ${fmt(x.buyer_pay_amount)} تومان\n🔖 شناسه فاکتور: ${x.id}\n\n✅ وجه شما تا زمان تحویل و تأیید سلامت نزد ایپتا به امانت می‌ماند.\n👇 مشاهده و پرداخت امن:\n${link}`;
-  navigator.clipboard?.writeText(msg).then(()=>toast("متن و لینک حرفه‌ای ایتا کپی شد!")).catch(()=>openModal(`<textarea rows="7">${esc(msg)}</textarea><button class="btn btn-p" onclick="closeModal()">بستن</button>`));
+  navigator.clipboard?.writeText(msg)
+    .then(() => toast("متن و لینک اختصاصی ایتا با موفقیت کپی شد!", "✅ کپی شد"))
+    .catch(() => openModal(`<textarea rows="7">${esc(msg)}</textarea><button class="btn btn-p" onclick="closeModal()">بستن</button>`));
 }
 
-async function readImgs(input){
+async function readImgs(input) {
   const out = [];
-  for(const f of Array.from(input.files||[]).slice(0,3)){
-    out.push(await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f);}));
+  for (const f of Array.from(input.files || []).slice(0, 3)) {
+    out.push(await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(f); }));
   }
   return out;
 }
 
-function addMsRow(){
+function addMsRow() {
   const div = document.createElement("div");
   div.className = "row";
   div.innerHTML = `<input class="ms-t" placeholder="عنوان فاز" style="flex:2"/><input class="ms-a" type="number" placeholder="مبلغ" style="flex:1"/>`;
   msRows.appendChild(div);
 }
 
-async function createDeal(){
+async function createDeal() {
   btnCreateDeal.disabled = true;
   try {
     const imgs = await readImgs(dImgs);
-    const milestones = Array.from(document.querySelectorAll("#msRows .row")).map(r=>({
-      title:r.querySelector(".ms-t").value, amount:r.querySelector(".ms-a").value
-    })).filter(m=>m.title && m.amount);
-    const d = await api("/api/deals",{method:"POST",body:JSON.stringify({
-      title:dTitle.value, description:dDesc.value, price:dPrice.value, fee_payer:dFee.value,
-      delivery_type:dDeliv.value, shaba_id:dShaba.value, images:imgs, is_template:dTpl.checked, milestones
-    })});
-    toast("فاکتور صادر شد! شناسه: " + d.id);
-    dTitle.value=""; dDesc.value=""; dPrice.value=""; msRows.innerHTML="";
-    await loadDeals(); switchTab("deals", document.querySelector(".nav button"));
+    const milestones = Array.from(document.querySelectorAll("#msRows .row")).map(r => ({
+      title: r.querySelector(".ms-t").value, amount: r.querySelector(".ms-a").value
+    })).filter(m => m.title && m.amount);
+    const d = await api("/api/deals", {
+      method: "POST",
+      body: JSON.stringify({
+        title: dTitle.value, description: dDesc.value, price: dPrice.value, fee_payer: dFee.value,
+        delivery_type: dDeliv.value, shaba_id: dShaba.value, images: imgs, is_template: dTpl.checked, milestones
+      })
+    });
+    toast("فاکتور صادر شد! شناسه: " + d.id, "✅ موفق");
+    dTitle.value = ""; dDesc.value = ""; dPrice.value = ""; msRows.innerHTML = "";
+    await loadDeals();
+    switchTab("deals", document.querySelector(".nav button"));
   } finally { btnCreateDeal.disabled = false; }
 }
 
-function openEdit(id){
-  const x = DEALS.find(i=>i.id===id);
+function openEdit(id) {
+  const x = DEALS.find(i => i.id === id);
   openModal(`
-    <h3>ویرایش فاکتور ${x.id}</h3>
+    <h3 style="margin-top:0">ویرایش فاکتور ${x.id}</h3>
     <input id="eT" value="${esc(x.title)}" placeholder="عنوان" />
     <textarea id="eD">${esc(x.description)}</textarea>
     <input id="eP" type="number" value="${x.price}" />
     <button class="btn btn-p" onclick="saveEdit('${x.id}')">ذخیره تغییرات</button>
   `);
 }
-async function saveEdit(id){
-  await api("/api/deals/"+id,{method:"PUT",body:JSON.stringify({title:eT.value,description:eD.value,price:eP.value})});
-  closeModal(); toast("فاکتور ویرایش شد."); loadDeals();
+async function saveEdit(id) {
+  await api("/api/deals/" + id, { method: "PUT", body: JSON.stringify({ title: eT.value, description: eD.value, price: eP.value }) });
+  closeModal(); toast("فاکتور ویرایش شد.", "✅ موفق"); loadDeals();
 }
-async function delDeal(id){
-  if(!confirm("این فاکتور از لیست شما حذف شود؟ (سوابق حسابداری حفظ می‌شود)")) return;
-  await api("/api/deals/"+id,{method:"DELETE"});
-  toast("حذف شد."); loadDeals();
+async function delDeal(id) {
+  if (!confirm("این فاکتور از لیست شما حذف شود؟")) return;
+  await api("/api/deals/" + id, { method: "DELETE" });
+  toast("فاکتور حذف شد.", "✅ موفق"); loadDeals();
 }
 
-function openShip(id){
+function openShip(id) {
   openModal(`
-    <h3>ثبت ارسال مرسوله (${id})</h3>
+    <h3 style="margin-top:0">ثبت ارسال مرسوله (${id})</h3>
     <input id="shCode" placeholder="کد رهگیری پستی یا مشخصات پیک" />
-    <label class="muted">عکس رسید پست یا بسته‌بندی (اختیاری):</label>
+    <label class="lbl">عکس رسید پست (اختیاری)</label>
     <input id="shImg" type="file" accept="image/*" multiple />
     <button class="btn btn-ok" onclick="doShip('${id}')">ثبت ارسال و شروع مهلت ۴۸ ساعته</button>
   `);
 }
-async function doShip(id){
+async function doShip(id) {
   const imgs = await readImgs(shImg);
-  await api("/api/deals/ship",{method:"POST",body:JSON.stringify({deal_id:id,tracking_code:shCode.value,shipping_proof:imgs})});
-  closeModal(); toast("ارسال ثبت شد."); loadDeals();
+  await api("/api/deals/ship", { method: "POST", body: JSON.stringify({ deal_id: id, tracking_code: shCode.value, shipping_proof: imgs }) });
+  closeModal(); toast("ارسال ثبت شد.", "✅ موفق"); loadDeals();
 }
 
-function openOtp(id){
+function openOtp(id) {
   openModal(`
-    <h3>تأیید تحویل حضوری (${id})</h3>
-    <p class="muted">کد ۶ رقمی که در صفحه فاکتور خریدار نمایش داده شده را وارد کنید تا وجه آنی به کیف پول شما واریز شود:</p>
-    <input id="otpVal" placeholder="کد ۶ رقمی" inputmode="numeric" maxlength="6" />
+    <h3 style="margin-top:0">تأیید تحویل حضوری (${id})</h3>
+    <p class="muted">کد ۶ رقمی نمایش‌داده‌شده در صفحه فاکتور خریدار را وارد کنید:</p>
+    <input id="otpVal" placeholder="کد ۶ رقمی" inputmode="numeric" maxlength="6" dir="ltr" />
     <button class="btn btn-ok" onclick="doOtp('${id}')">تأیید و آزادسازی آنی وجه</button>
   `);
 }
-async function doOtp(id){
-  await api("/api/deals/verify-otp",{method:"POST",body:JSON.stringify({deal_id:id,otp:otpVal.value})});
-  closeModal(); toast("تحویل تأیید و مبلغ به کیف پول شما اضافه شد!"); initApp();
+async function doOtp(id) {
+  await api("/api/deals/verify-otp", { method: "POST", body: JSON.stringify({ deal_id: id, otp: otpVal.value }) });
+  closeModal(); toast("تحویل تأیید و مبلغ به کیف پول شما اضافه شد!", "✅ موفق"); initApp();
 }
 
-function openEInvoice(id){
-  const x = DEALS.find(i=>i.id===id);
+function openEInvoice(id) {
+  const x = DEALS.find(i => i.id === id);
   openModal(`
-    <div style="border:2px solid var(--border);padding:14px;border-radius:12px">
+    <div style="border:2px solid var(--border);padding:14px;border-radius:14px">
       <div class="row between"><b>🧾 صورتحساب الکترونیکی ایپتا</b><span>${x.id}</span></div>
-      <hr/>
-      <p style="font-size:13px"><b>فروشنده:</b> ${esc(ME.full_name)} (کد اقتصادی/ملی: ${esc(ME.tax_id||ME.national_code)})</p>
+      <hr style="border:none;border-top:1px solid var(--border)"/>
+      <p style="font-size:13px"><b>فروشنده:</b> ${esc(ME.full_name)} (${esc(ME.tax_id || ME.national_code)})</p>
       <p style="font-size:13px"><b>خریدار:</b> ${esc(x.buyer_name)} (${esc(x.buyer_mobile)})</p>
       <p style="font-size:13px"><b>شرح کالا/خدمت:</b> ${esc(x.title)}</p>
       <p style="font-size:13px"><b>مبلغ پایه:</b> ${fmt(x.price)} تومان | <b>کارمزد:</b> ${fmt(x.fee_amount)} تومان</p>
       <p style="font-size:13px"><b>خالص تسویه فروشنده:</b> ${fmt(x.seller_net_amount)} تومان</p>
-      <p style="font-size:12px" class="muted">کد پیگیری شاپرک: ${esc(x.pay_track_id||"-")}</p>
+      <p class="muted">کد پیگیری شاپرک: ${esc(x.pay_track_id || "-")}</p>
     </div>
-    <button class="btn btn-p" style="margin-top:10px" onclick="window.print()">🖨️ چاپ / ذخیره PDF</button>
+    <button class="btn btn-p" style="margin-top:12px" onclick="window.print()">🖨️ چاپ / ذخیره PDF</button>
   `);
 }
 
-async function addShaba(){
-  await api("/api/shabas",{method:"POST",body:JSON.stringify({iban:sIban.value,bank_name:sBank.value})});
-  sIban.value=""; sBank.value=""; toast("شبا ثبت شد."); initApp();
+async function addShaba() {
+  await api("/api/shabas", { method: "POST", body: JSON.stringify({ iban: sIban.value, bank_name: sBank.value }) });
+  sIban.value = ""; sBank.value = ""; toast("شماره شبا ثبت شد.", "✅ موفق"); initApp();
 }
-async function delShaba(id){ await api("/api/shabas/"+id,{method:"DELETE"}); toast("شبا حذف شد."); initApp(); }
-async function loadSettlements(){
+async function delShaba(id) { await api("/api/shabas/" + id, { method: "DELETE" }); toast("شبا حذف شد.", "✅ موفق"); initApp(); }
+async function loadSettlements() {
   const d = await api("/api/wallet/settlements");
-  stlList.innerHTML = d.settlements.map(s=>`
-    <div style="padding:8px 0;border-bottom:1px solid var(--border);font-size:12px">
-      <div class="row between"><b>${fmt(s.amount)} تومان</b><span>${s.status==="paid"?"واریز شد ✅":"در صف پایا ⏳"}</span></div>
-      <div class="muted">${esc(s.iban||"")} ${s.paya_track_id?"| پیگیری پایا: "+esc(s.paya_track_id):""}</div>
+  stlList.innerHTML = d.settlements.map(s => `
+    <div style="padding:10px 0;border-bottom:1px solid var(--border);font-size:12px">
+      <div class="row between"><b>${fmt(s.amount)} تومان</b><span>${s.status === "paid" ? "واریز شد ✅" : "در صف پایا ⏳"}</span></div>
+      <div class="muted">${esc(s.iban || "")} ${s.paya_track_id ? "| پیگیری: " + esc(s.paya_track_id) : ""}</div>
     </div>`).join("") || "درخواست تسویه‌ای ثبت نشده است.";
 }
-async function doWithdraw(){
-  await api("/api/wallet/withdraw",{method:"POST",body:JSON.stringify({shaba_id:wShaba.value,amount:wAmt.value})});
-  wAmt.value=""; toast("درخواست تسویه ثبت شد."); initApp();
+async function doWithdraw() {
+  await api("/api/wallet/withdraw", { method: "POST", body: JSON.stringify({ shaba_id: wShaba.value, amount: wAmt.value }) });
+  wAmt.value = ""; toast("درخواست تسویه ثبت شد.", "✅ موفق"); initApp();
 }
-async function genApiKey(){
-  const d = await api("/api/accounting/key",{method:"POST"});
-  accKey.value = d.api_key; toast("کلید اتصال حسابداری تولید شد.");
+async function genApiKey() {
+  const d = await api("/api/accounting/key", { method: "POST" });
+  accKey.value = d.api_key; toast("کلید اتصال حسابداری تولید شد.", "✅ موفق");
 }
-async function saveAccSettings(){
-  await api("/api/me/settings",{method:"PUT",body:JSON.stringify({tax_id:accTax.value,webhook_url:accHook.value})});
-  toast("تنظیمات ذخیره شد.");
+async function saveAccSettings() {
+  await api("/api/me/settings", { method: "PUT", body: JSON.stringify({ tax_id: accTax.value, webhook_url: accHook.value }) });
+  toast("تنظیمات ذخیره شد.", "✅ موفق");
 }
-async function exportCsv(){
+async function exportCsv() {
   const res = await fetch(API_URL + "/api/accounting/export?format=csv", { headers: { Authorization: "Bearer " + TOKEN } });
   const blob = await res.blob();
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "eipeta-invoices.csv"; a.click();
 }
 
-function switchTab(name, btn){
-  ["deals","new","wallet","acc"].forEach(t=>document.getElementById("tab-"+t).classList.add("hide"));
-  document.getElementById("tab-"+name).classList.remove("hide");
-  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("act"));
-  if(btn) btn.classList.add("act");
+function switchTab(name, btn) {
+  ["deals", "new", "wallet", "acc"].forEach(t => document.getElementById("tab-" + t).classList.add("hide"));
+  document.getElementById("tab-" + name).classList.remove("hide");
+  document.querySelectorAll(".nav button").forEach(b => b.classList.remove("act"));
+  if (btn) btn.classList.add("act");
 }
 
-if(TOKEN) initApp();
+if (TOKEN) initApp();
 </script>
 </body>
 </html>
