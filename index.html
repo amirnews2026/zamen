@@ -45,7 +45,6 @@
     </div>
   </div>
 
-  <!-- بخش ورود / ثبت‌نام / فراموشی رمز -->
   <div id="authBox" class="card">
     <div class="row" style="margin-bottom:12px">
       <button id="tLog" class="btn btn-p btn-sm" onclick="setAuthTab('login')">ورود</button>
@@ -82,9 +81,7 @@
     </div>
   </div>
 
-  <!-- بدنه اصلی پنل فروشنده -->
   <div id="appBox" class="hide">
-    <!-- تب ۱: فاکتورها -->
     <div id="tab-deals">
       <div class="card row between">
         <div>
@@ -99,7 +96,6 @@
       <div id="dealsList"><div class="card muted">در حال دریافت فاکتورها...</div></div>
     </div>
 
-    <!-- تب ۲: صدور فاکتور جدید -->
     <div id="tab-new" class="hide">
       <div class="card">
         <h3 style="margin:0 0 10px">صدور فاکتور پرداخت امن</h3>
@@ -134,7 +130,6 @@
       </div>
     </div>
 
-    <!-- تب ۳: کیف پول و شبا -->
     <div id="tab-wallet" class="hide">
       <div class="card">
         <h3 style="margin:0 0 8px">تسویه کیف پول (پایا)</h3>
@@ -156,7 +151,6 @@
       </div>
     </div>
 
-    <!-- تب ۴: حسابداری و مودیان -->
     <div id="tab-acc" class="hide">
       <div class="card">
         <h3 style="margin:0 0 8px">حسابداری و صورتحساب الکترونیکی</h3>
@@ -178,7 +172,6 @@
   </div>
 </div>
 
-<!-- منوی پایین -->
 <div id="botNav" class="nav hide no-print">
   <button class="act" onclick="switchTab('deals',this)">📋<span>فاکتورها</span></button>
   <button onclick="switchTab('new',this)">➕<span>صدور جدید</span></button>
@@ -186,7 +179,6 @@
   <button onclick="switchTab('acc',this)">📊<span>حسابداری</span></button>
 </div>
 
-<!-- مودال عمومی (قوانین، ارسال، OTP، ویرایش، صورتحساب چاپی) -->
 <div id="modalBg" class="modal-bg hide no-print" onclick="if(event.target===this)closeModal()">
   <div id="modalBody" class="modal"></div>
 </div>
@@ -202,7 +194,6 @@ const stMap = {
 let TOKEN = localStorage.getItem("ep_token") || "";
 let ME = null, SHABAS = [], DEALS = [];
 
-// ریدایرکت هوشمند اگر لینک ایتا با startapp باز شده باشد
 (function checkEitaaStart() {
   try {
     if (window.Eitaa && Eitaa.WebApp) {
