@@ -654,7 +654,9 @@ async function initApp() {
     wBal.textContent = fmt(ME.wallet_balance);
     accKey.value = ME.api_key || ""; accTax.value = ME.tax_id || ""; accHook.value = ME.webhook_url || "";
     renderShabas(); loadDeals(); loadSettlements();
-  } catch { logout(); }
+  } catch (e) {
+    toast("خطای بارگذاری پروفایل (/api/me): " + (e.message || e), "⚠️ خطا");
+  }
 }
 
 function renderShabas() {
